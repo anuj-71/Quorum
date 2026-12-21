@@ -93,9 +93,9 @@ export function parseProfileFromRawText(
   const experienceYears = isRohan ? 3.5 : isAnanya ? 6 : 4;
 
   const archetypeTitle = isRohan
-    ? '⚡ The Fast-Moving Agent Builder'
+    ? 'Fast-Moving Agent Builder'
     : isAnanya
-    ? '🛡️ The Production-Disciplined Generalist'
+    ? 'Production-Disciplined Generalist'
     : 'Custom Candidate';
 
   const archetypeDescription = isRohan

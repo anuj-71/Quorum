@@ -21,8 +21,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
-          'vendor-icons': ['lucide-react'],
-          'vendor-confetti': ['canvas-confetti']
+          'vendor-icons': ['lucide-react']
         }
       }
     }

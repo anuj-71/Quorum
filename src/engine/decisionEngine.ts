@@ -280,12 +280,12 @@ export function computeNonAveragingDecision(
   } else if (skepticPenaltyApplied) {
     nonAveragingRationale = `Standard arithmetic mean would yield ${(meanScore).toFixed(1)}/10, but Quorum applied an evidence-weighted Bayesian synthesis with an active Skeptic Risk Penalty (${skepticPenaltyFactor}x). Unresolved audit concerns regarding metrics or credit exaggeration reduced effective score from ${(meanScore).toFixed(1)} to ${(weightedAverage).toFixed(1)}/10, moving the candidate to ${recommendation}.`;
   } else {
-    nonAveragingRationale = `Decision synthesized using evidence-weighted Bayesian matrix (Total Effective Weight: ${totalEffectiveWeight} pts) and post-debate concession tracking rather than naive averaging. Cross-agent variance was ${stdDev.toFixed(2)}, yielding ${confidencePercentage}% panel confidence.`;
+    nonAveragingRationale = `Decision synthesized using evidence-weighted rubric (Total Effective Weight: ${totalEffectiveWeight} pts) and post-debate concession tracking rather than naive averaging. Panel score spread was ${stdDev.toFixed(2)} points.`;
   }
 
   const executiveSummary = isVetoTriggered
     ? `The deliberation panel concluded with an IMMEDIATE VETO for ${candidateName} due to fatal risk factors overriding baseline competencies.`
-    : `The deliberation panel concluded with a ${recommendation.replace(/_/g, ' ')} recommendation for ${candidateName} (Weighted Score: ${weightedAverage.toFixed(1)}/10, Panel Agreement Confidence: ${confidencePercentage}%).`;
+    : `The deliberation panel concluded with a ${recommendation.replace(/_/g, ' ')} recommendation for ${candidateName} (Weighted Score: ${weightedAverage.toFixed(1)}/10).`;
 
   return {
     candidateId,

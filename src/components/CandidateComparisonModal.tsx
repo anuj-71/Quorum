@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Trophy, CheckCircle2, ArrowRight, ShieldAlert, Cpu, Users, Briefcase, Sparkles } from 'lucide-react';
+import { X, Trophy, CheckCircle2, ArrowRight, ShieldAlert, Cpu, Users, Briefcase, Scale } from 'lucide-react';
 import { CANDIDATE_COMPARISON_DATA } from '../data/preloadedCandidates';
 import type { CandidateComparisonEntry } from '../types';
 
@@ -58,7 +58,7 @@ export const CandidateComparisonModal: React.FC<CandidateComparisonModalProps> =
         <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-white">
           {/* Executive Summary Takeaway Callout */}
           <div className="p-4 rounded-lg bg-[#edf3fa] border border-[#d9e3ee] flex items-start gap-3">
-            <Sparkles size={18} className="text-[#153e62] shrink-0 mt-0.5" />
+            <Scale size={18} className="text-[#134e4a] shrink-0 mt-0.5" />
             <div className="text-xs text-[#17283b] leading-relaxed">
               <strong>Executive Synthesis for Cargonet AI:</strong> The panel compared Candidate A (Rohan Malhotra) vs Candidate B (Ananya Iyer).
               While <strong>Rohan</strong> possesses day-one planner/executor/reviewer framework experience, his credit exaggeration on the retry engine (Transcript Line 24) and unmeasured routing heuristics (Line 14) create operational risk.

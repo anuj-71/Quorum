@@ -153,7 +153,7 @@ export function App() {
   }, [handleSelectScenario]);
 
   return (
-    <div className="flex flex-col md:flex-row h-dvh w-full bg-[#f8fafc] text-slate-900 overflow-hidden font-sans selection:bg-blue-100 selection:text-[#1e3a5f]">
+    <div className="flex flex-col md:flex-row h-dvh w-full bg-[#faf9f6] text-[#1a1a18] overflow-hidden font-sans selection:bg-[#eef6f5] selection:text-[#134e4a]">
       {/* Left Desktop Sidebar / Mobile Drawer */}
       <Sidebar
         activeView={activeView}
@@ -167,7 +167,7 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#f8fafc]">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#faf9f6]">
         {/* Top App Bar */}
         <TopHeader
           activeView={activeView}
@@ -186,12 +186,11 @@ export function App() {
         )}
 
         {isDeliberating && (
-          <div role="status" className="px-4 md:px-6 py-3 bg-blue-50 border-b border-blue-200 text-xs text-blue-900 flex items-center justify-between gap-3 shrink-0">
+          <div role="status" className="px-4 md:px-7 py-2.5 bg-[#eef6f5] border-b border-[#cce3df] text-xs text-[#134e4a] flex items-center justify-between gap-3 shrink-0">
             <span className="flex items-center gap-2 font-medium">
-              <span className="w-3.5 h-3.5 border-2 border-blue-700 border-r-transparent rounded-full animate-spin shrink-0" />
-              <span>Running live multi-agent panel: isolated evaluations → debate → Bayesian synthesis…</span>
+              <span className="w-3.5 h-3.5 border-2 border-[#134e4a] border-r-transparent rounded-full animate-spin shrink-0" />
+              <span>Running panel review: evaluations → deliberation → decision…</span>
             </span>
-            <span className="font-mono text-[11px] text-blue-700 hidden sm:inline">Live Gemini</span>
           </div>
         )}
 
@@ -202,7 +201,7 @@ export function App() {
           </div>
         )}
         {/* Dynamic Workspace Canvas */}
-        <main className="flex-1 overflow-y-auto custom-scrollbar bg-[#f8fafc]">
+        <main className="flex-1 overflow-y-auto custom-scrollbar bg-[#faf9f6]">
 
           {/* VIEW 1: Dashboard */}
           {activeView === 'dashboard' && (
@@ -230,14 +229,14 @@ export function App() {
 
           {/* VIEW 3: AI Panel (Stage 1: Isolated Evals) */}
           {activeView === 'aipanel' && opinions && (
-            <div className="p-8 max-w-7xl mx-auto w-full">
-              <div className="mb-6 pb-3 border-b border-[#d9e3ee]">
-                <div className="text-[10px] font-mono font-bold text-[#153e62] tracking-wider uppercase mb-1">
-                  Stage 1: Independent Panel Review
+            <div className="p-4 sm:p-7 lg:p-8 max-w-6xl mx-auto w-full">
+              <div className="mb-6 pb-4 border-b border-[#e6e2da]">
+                <div className="text-[10px] font-mono text-[#134e4a] tracking-widest uppercase mb-1">
+                  Stage 1
                 </div>
-                <h2 className="text-2xl font-bold text-[#17283b] tracking-tight">Independent Evaluator Panels</h2>
-                <p className="text-xs text-[#485a6f] mt-0.5">
-                  4 isolated agent perspectives scrutinizing source evidence with zero cross-talk.
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a18] tracking-tight">Panel reviews</h2>
+                <p className="text-xs text-[#78716c] mt-1">
+                  Four reviewers evaluate the same resume and transcript independently before seeing each other’s notes.
                 </p>
               </div>
 
@@ -251,14 +250,14 @@ export function App() {
 
           {/* VIEW 4: Panel Debates (Stage 2: Live Arena, Radar, Voice) */}
           {activeView === 'debates' && debateTurns.length > 0 && (
-            <div className="p-8 max-w-7xl mx-auto w-full flex flex-col gap-6">
-              <div className="pb-3 border-b border-[#d9e3ee]">
-                <div className="text-[10px] font-mono font-bold text-[#ba1a1a] tracking-wider uppercase mb-1">
-                  Stage 2: Multi-Agent Cross-Examination
+            <div className="p-4 sm:p-7 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6">
+              <div className="pb-4 border-b border-[#e6e2da]">
+                <div className="text-[10px] font-mono text-[#134e4a] tracking-widest uppercase mb-1">
+                  Stage 2
                 </div>
-                <h2 className="text-2xl font-bold text-[#17283b] tracking-tight">Live Debate Arena & Voice Studio</h2>
-                <p className="text-xs text-[#485a6f] mt-0.5">
-                  Agents challenge claims, concede flawed premises, and reconcile contradictory evidence.
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a18] tracking-tight">Deliberation</h2>
+                <p className="text-xs text-[#78716c] mt-1">
+                  Reviewers challenge weak claims, verify quotes, and update scores when evidence warrants it.
                 </p>
               </div>
 
@@ -310,14 +309,14 @@ export function App() {
 
           {/* VIEW 6: Evidence Room & Ground Truth */}
           {activeView === 'evidence' && candidate && (
-            <div className="p-8 max-w-7xl mx-auto w-full flex flex-col h-[calc(100vh-4rem)]">
-              <div className="mb-4 pb-3 border-b border-[#d9e3ee] shrink-0">
-                <div className="text-[10px] font-mono font-bold text-[#153e62] tracking-wider uppercase mb-1">
-                  Traceability & Verifiable Ground Truth
+            <div className="p-4 sm:p-7 lg:p-8 max-w-6xl mx-auto w-full flex flex-col h-[calc(100vh-3.5rem)]">
+              <div className="mb-4 pb-4 border-b border-[#e6e2da] shrink-0">
+                <div className="text-[10px] font-mono text-[#134e4a] tracking-widest uppercase mb-1">
+                  Source Material
                 </div>
-                <h2 className="text-2xl font-bold text-[#17283b] tracking-tight">Evidence Room & Ground Truth</h2>
-                <p className="text-xs text-[#485a6f] mt-0.5">
-                  Line-exact transcript & parsed resume ground truth. Every agent claim is grounded in source lines.
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#1a1a18] tracking-tight">Source text</h2>
+                <p className="text-xs text-[#78716c] mt-1">
+                  Full line-numbered resume and interview transcript referenced by every citation.
                 </p>
               </div>
 

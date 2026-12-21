@@ -20,7 +20,7 @@ The browser sends live requests to the Express backend. Provider credentials are
 
 ## Deploy directly
 
-Use npm ci and npm run build for the build, then npm start for the service. Set NODE_ENV=production, HOST=0.0.0.0 and PORT for the host. Supply GEMINI_API_KEY and a supported GEMINI_MODEL through runtime secrets. GEMINI_FALLBACK_MODEL can select a second Gemini model for temporary timeouts and server errors. Configure DEPLOY_ACCESS_PASSWORD for live deployments and sign in as quorum over HTTPS. The health endpoint is /health.
+Use npm ci and npm run build for the build, then npm start for the service. Set NODE_ENV=production, HOST=0.0.0.0 and PORT for the host. Supply GEMINI_API_KEY and a supported GEMINI_MODEL through runtime secrets. GEMINI_FALLBACK_MODEL can select a second Gemini model for temporary timeouts and server errors. Use HTTPS. The deployed demo is public and rate-limited. Use synthetic material and set provider quota caps before sharing widely. The health endpoint is /health.
 
 ## Repository layout
 

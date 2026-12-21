@@ -196,7 +196,7 @@ export const CANDIDATE_COMPARISON_DATA: CandidateComparisonEntry[] = [
   {
     candidateId: 'ananya-iyer',
     name: 'Ananya Iyer (Candidate B)',
-    archetypeTitle: '🛡️ Production-Disciplined Generalist',
+    archetypeTitle: 'Production-Disciplined Generalist',
     officialArtifactId: '04_Resume_B.pdf & 06_Transcript_B.pdf',
     technicalScore: 6.8,
     hrScore: 9.6,
@@ -211,7 +211,7 @@ export const CANDIDATE_COMPARISON_DATA: CandidateComparisonEntry[] = [
   {
     candidateId: 'rohan-malhotra',
     name: 'Rohan Malhotra (Candidate A)',
-    archetypeTitle: '⚡ Fast-Moving Agent Builder',
+    archetypeTitle: 'Fast-Moving Agent Builder',
     officialArtifactId: '03_Resume_A.pdf & 05_Transcript_A.pdf',
     technicalScore: 8.4,
     hrScore: 4.8,

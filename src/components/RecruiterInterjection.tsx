@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, UserCheck, Sparkles, Loader2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Send, MessageSquarePlus, Loader2, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface RecruiterInterjectionProps {
   onSubmitInterjection: (question: string) => Promise<void>;
@@ -35,17 +35,17 @@ export const RecruiterInterjection: React.FC<RecruiterInterjectionProps> = ({
         className="flex items-center justify-between p-3 px-4 bg-[#f4f7fb] hover:bg-[#edf3fa] transition-colors cursor-pointer select-none"
       >
         <div className="flex items-center gap-2.5">
-          <div className="w-6 h-6 rounded-md bg-[#e7eefe] flex items-center justify-center text-[#153e62]">
-            <UserCheck size={14} />
+          <div className="w-6 h-6 rounded-md bg-[#eef6f5] flex items-center justify-center text-[#134e4a]">
+            <MessageSquarePlus size={14} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h4 className="text-xs font-bold text-[#17283b]">Recruiter 5th-Chair Interjection</h4>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-white text-[#153e62] border border-[#d9e3ee] font-bold uppercase">
+              <h4 className="text-xs font-semibold text-[#1a1a18]">Ask the panel</h4>
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white text-[#78716c] border border-[#e6e2da]">
                 Optional
               </span>
             </div>
-            <p className="text-[10px] text-[#485a6f]">Inject hypotheses or policy constraints into the panel debate</p>
+            <p className="text-[11px] text-[#78716c]">Test a follow-up question or hiring constraint</p>
           </div>
         </div>
 
@@ -67,9 +67,7 @@ export const RecruiterInterjection: React.FC<RecruiterInterjectionProps> = ({
         <div className="p-4 border-t border-[#d9e3ee] bg-white space-y-3 animate-in fade-in duration-200">
           {/* Preset Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 custom-scrollbar">
-            <span className="text-[10px] text-[#485a6f] font-medium shrink-0 flex items-center gap-1">
-              <Sparkles size={11} className="text-[#153e62]" /> Presets:
-            </span>
+            <span className="text-[10px] text-[#78716c] font-medium shrink-0">Suggestions:</span>
             {quickPrompts.map((p, idx) => (
               <button
                 key={idx}

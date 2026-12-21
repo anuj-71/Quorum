@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Upload, FileText, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Upload, FileText, CheckCircle2 } from 'lucide-react';
 import type { CandidateProfile } from '../types';
 import { buildCandidateProfile } from '../engine/profileBuilder';
 import { RAW_DOCUMENTS } from '../data/preloadedCandidates';
@@ -95,8 +95,8 @@ export const UploadModal: React.FC<UploadModalProps> = ({
           {/* Quick Pre-fill Actions for Official Benchmark PDFs */}
           <div className="p-3 bg-[#edf3fa] rounded-lg border border-[#d9e3ee] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles size={15} className="text-[#153e62]" />
-              <span className="font-semibold text-xs text-[#153e62]">Load Official Problem PDFs:</span>
+              <FileText size={14} className="text-[#134e4a]" />
+              <span className="font-semibold text-xs text-[#134e4a]">Load sample dossier:</span>
             </div>
             <div className="flex items-center gap-2">
               <button

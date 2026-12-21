@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileText, MessageSquare, CheckCircle, Search, Sparkles } from 'lucide-react';
+import { FileText, MessageSquare, CheckCircle, Search, Link2 } from 'lucide-react';
 import type { CandidateProfile, EvidenceQuote } from '../types';
 import { parseSourceIntoLines } from '../engine/quoteMatcher';
 
@@ -86,7 +86,6 @@ export const DossierViewer: React.FC<DossierViewerProps> = ({
           >
             <MessageSquare size={12} />
             <span>Transcript</span>
-            <span className="text-[9px] px-1 rounded bg-white/20 text-white font-mono">LIVE</span>
           </button>
 
           <button
@@ -118,13 +117,13 @@ export const DossierViewer: React.FC<DossierViewerProps> = ({
 
       {/* Active Citation Notification */}
       {activeCitation && (
-        <div className="px-3 py-2 bg-indigo-50 border-b border-indigo-200 flex items-start gap-2">
-          <Sparkles size={13} className="text-[#153e62] shrink-0 mt-0.5" />
+        <div className="px-3.5 py-2.5 bg-[#eef6f5] border-b border-[#cce3df] flex items-start gap-2">
+          <Link2 size={13} className="text-[#134e4a] shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
-            <div className="text-[10px] font-mono font-bold text-[#153e62] tracking-wider">
-              LINKED CITATION (LINE {activeCitation.lineNumber}) • 100% GROUNDED
+            <div className="text-[10px] font-mono font-medium text-[#134e4a] tracking-wider uppercase">
+              Cited line {activeCitation.lineNumber}
             </div>
-            <div className="text-[11px] text-zinc-700 italic truncate">
+            <div className="text-xs text-[#292524] italic truncate">
               "{activeCitation.quoteText}"
             </div>
           </div>

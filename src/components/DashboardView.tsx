@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, Plus, Scale, Users, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, Plus, Scale, UserCheck, MessageSquare } from 'lucide-react';
 import { PRELOADED_SCENARIOS } from '../data/preloadedCandidates';
 import type { CandidateProfile, FinalDecisionDossier, AgentOpinion, AgentRole } from '../types';
 import type { ActiveNavView } from './Sidebar';
@@ -14,85 +14,86 @@ interface DashboardViewProps {
 
 const badgeClass = (recommendation: FinalDecisionDossier['recommendation']) => {
   if (recommendation === 'STRONG_HIRE' || recommendation === 'HIRE') {
-    return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+    return 'bg-emerald-50 text-emerald-800 border-emerald-200';
   }
   if (recommendation === 'IMMEDIATE_VETO' || recommendation === 'NO_HIRE') {
-    return 'bg-rose-50 text-rose-700 border-rose-200';
+    return 'bg-rose-50 text-rose-800 border-rose-200';
   }
   return 'bg-amber-50 text-amber-800 border-amber-200';
 };
 
 export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpenUpload, onNavigate }: DashboardViewProps) {
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full flex flex-col gap-6 font-sans">
-      {/* Clean Executive Header Card */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#1e3a5f] font-semibold mb-2">
-            <ShieldCheck size={13} />
-            <span>Evidence-Grounded Hiring Panel</span>
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
-            Evaluate candidates with auditable multi-agent consensus.
-          </h2>
-          <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-            Submit a resume and transcript to run four independent reviewers, observe their cross-examination debate, and trace every claim back to its source line.
+    <div className="p-4 sm:p-7 lg:p-10 max-w-6xl mx-auto w-full flex flex-col gap-7 font-sans fade-in">
+      {/* Editorial Intro */}
+      <section className="bg-white border border-[#e6e2da] rounded-2xl p-6 sm:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="max-w-xl">
+          <p className="text-[11px] font-mono uppercase tracking-widest text-[#134e4a] mb-3">
+            Structured Hiring Review
           </p>
-          <div className="flex flex-wrap items-center gap-3 mt-5">
+          <h2 className="font-serif text-3xl sm:text-[2.6rem] font-normal tracking-tight text-[#1a1a18] leading-[1.12]">
+            Read the evidence before trusting the verdict.
+          </h2>
+          <p className="text-sm text-[#57534e] mt-3.5 leading-relaxed max-w-[52ch]">
+            Submit a resume and interview transcript. Four independent reviewers evaluate the same record, question each other’s claims, and link every quote back to its line.
+          </p>
+          <div className="flex flex-wrap items-center gap-3 mt-6">
             <button
               type="button"
               onClick={onOpenUpload}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#134e4a] hover:bg-[#0f3f3c] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               <Plus size={16} aria-hidden="true" />
-              <span>Start Live Interview</span>
+              <span>Start interview</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('evidence')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#faf9f6] hover:bg-[#f3f1ec] border border-[#e6e2da] text-[#44403c] text-sm font-medium transition-colors cursor-pointer"
             >
               <FileText size={15} aria-hidden="true" />
-              <span>Inspect Evidence Room</span>
+              <span>Open source text</span>
             </button>
           </div>
         </div>
 
-        {/* Concise Workflow Pipeline */}
-        <ol className="flex flex-col gap-2.5 lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 pt-5 lg:pt-0 lg:pl-6">
+        {/* Clean Process Steps */}
+        <ol className="flex flex-col gap-4 lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-[#e6e2da] pt-6 lg:pt-0 lg:pl-8">
           {[
-            { icon: Users, step: '01', title: 'Independent Panel', desc: '4 isolated evaluators score evidence' },
-            { icon: MessageSquare, step: '02', title: 'Cross-Examination', desc: 'Structured debate & stance shifts' },
-            { icon: Scale, step: '03', title: 'Bayesian Verdict', desc: 'Non-averaging synthesis with veto' },
+            { icon: UserCheck, step: '01', title: 'Independent reviews', desc: 'Four reviewers score the same dossier separately.' },
+            { icon: MessageSquare, step: '02', title: 'Deliberation', desc: 'Claims are challenged against verbatim transcript lines.' },
+            { icon: Scale, step: '03', title: 'Final decision', desc: 'Weighted outcome preserves dealbreakers instead of averaging.' },
           ].map(({ icon: Icon, step, title, desc }) => (
             <li key={step} className="flex items-start gap-3">
-              <span className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-[#1e3a5f] flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-7 h-7 rounded-md bg-[#eef6f5] border border-[#d6eae6] text-[#134e4a] flex items-center justify-center shrink-0 mt-0.5">
                 <Icon size={14} aria-hidden="true" />
               </span>
               <div>
-                <div className="text-xs font-semibold text-slate-900">
-                  <span className="font-mono text-slate-400 mr-1.5">{step}</span>
+                <div className="text-xs font-semibold text-[#1a1a18]">
+                  <span className="font-mono text-[#a8a29e] mr-1.5 font-normal">{step}</span>
                   {title}
                 </div>
-                <p className="text-[11px] text-slate-500 leading-snug">{desc}</p>
+                <p className="text-xs text-[#78716c] leading-snug mt-0.5">{desc}</p>
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Prepared Cases + Active Subject */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-        <section className="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs">
-          <div className="flex items-baseline justify-between mb-4">
+      {/* Prepared Cases + Open Case */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <section className="lg:col-span-2 bg-white border border-[#e6e2da] rounded-2xl p-5 sm:p-6">
+          <div className="flex items-baseline justify-between gap-3 mb-4">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Prepared Benchmark Cases</h3>
-              <p className="text-xs text-slate-500 mt-0.5">Explore real sample deliberations without spending API quota.</p>
+              <h3 className="text-sm font-semibold text-[#1a1a18]">Prepared dossiers</h3>
+              <p className="text-xs text-[#78716c] mt-0.5">Walk through completed sample reviews without calling the API.</p>
             </div>
-            <span className="text-[11px] font-mono text-slate-400 shrink-0 whitespace-nowrap">{Object.keys(PRELOADED_SCENARIOS).length} cases</span>
+            <span className="text-[11px] font-mono text-[#78716c] shrink-0 whitespace-nowrap">
+              {Object.keys(PRELOADED_SCENARIOS).length} dossiers
+            </span>
           </div>
 
-          <div className="flex flex-col divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden">
+          <div className="flex flex-col divide-y divide-[#efece6] border border-[#e6e2da] rounded-xl overflow-hidden">
             {Object.entries(PRELOADED_SCENARIOS).map(([key, scenario]) => {
               const { profile, finalDossier: dossier } = scenario;
               const isCurrent = candidate?.id === profile.id;
@@ -102,24 +103,24 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
                   type="button"
                   onClick={() => { onSelectScenario(key); onNavigate('aipanel'); }}
                   className={`flex items-center justify-between gap-4 p-4 text-left transition-colors cursor-pointer ${
-                    isCurrent ? 'bg-slate-50' : 'bg-white hover:bg-slate-50'
+                    isCurrent ? 'bg-[#faf9f6]' : 'bg-white hover:bg-[#faf9f6]'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center flex-wrap gap-2">
-                      <span className="text-sm font-semibold text-slate-900">{profile.name}</span>
-                      <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border uppercase ${badgeClass(dossier.recommendation)}`}>
+                      <span className="text-sm font-semibold text-[#1a1a18]">{profile.name}</span>
+                      <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full border uppercase ${badgeClass(dossier.recommendation)}`}>
                         {dossier.recommendation.replace(/_/g, ' ')}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5 truncate">{profile.targetRole} · {profile.experienceYears} yrs</p>
+                    <p className="text-xs text-[#78716c] mt-0.5 truncate">{profile.targetRole} · {profile.experienceYears} yrs</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="hidden sm:block text-right">
-                      <div className="text-xs font-mono font-semibold text-slate-900">{dossier.confidencePercentage}%</div>
-                      <div className="text-[10px] text-slate-400">confidence</div>
+                      <div className="text-xs font-mono font-semibold text-[#1a1a18]">{dossier.confidencePercentage}%</div>
+                      <div className="text-[10px] text-[#a8a29e]">confidence</div>
                     </div>
-                    <ArrowRight size={16} className="text-slate-400" aria-hidden="true" />
+                    <ArrowRight size={15} className="text-[#a8a29e]" aria-hidden="true" />
                   </div>
                 </button>
               );
@@ -127,25 +128,24 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
           </div>
         </section>
 
-        {/* Active Case Card */}
         {candidate && finalDossier && (
-          <section className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs flex flex-col gap-4">
+          <section className="bg-white border border-[#e6e2da] rounded-2xl p-5 flex flex-col gap-4">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold">Open Case</span>
-              <h3 className="text-base font-bold text-slate-900 mt-1">{candidate.name}</h3>
-              <p className="text-xs text-slate-500 mt-0.5">{candidate.targetRole}</p>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#a8a29e]">Active dossier</span>
+              <h3 className="font-serif text-xl font-medium text-[#1a1a18] mt-1">{candidate.name}</h3>
+              <p className="text-xs text-[#78716c] mt-0.5">{candidate.targetRole}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Verdict</div>
-                <div className="text-xs font-bold text-slate-900 mt-0.5 truncate">
+              <div className="p-3 rounded-lg bg-[#faf9f6] border border-[#e6e2da]">
+                <div className="text-[10px] font-mono text-[#78716c] uppercase">Outcome</div>
+                <div className="text-xs font-semibold text-[#1a1a18] mt-1 truncate">
                   {finalDossier.recommendation.replace(/_/g, ' ')}
                 </div>
               </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Confidence</div>
-                <div className="text-xs font-mono font-bold text-slate-900 mt-0.5">
+              <div className="p-3 rounded-lg bg-[#faf9f6] border border-[#e6e2da]">
+                <div className="text-[10px] font-mono text-[#78716c] uppercase">Confidence</div>
+                <div className="text-xs font-mono font-semibold text-[#1a1a18] mt-1">
                   {finalDossier.confidencePercentage}%
                 </div>
               </div>
@@ -155,18 +155,18 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
               <button
                 type="button"
                 onClick={() => onNavigate('aipanel')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer transition-colors"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-[#e6e2da] hover:bg-[#faf9f6] text-xs font-medium text-[#44403c] cursor-pointer transition-colors"
               >
-                <span>Open Panel Review</span>
-                <ArrowRight size={14} className="text-slate-400" />
+                <span>Read panel reviews</span>
+                <ArrowRight size={14} className="text-[#a8a29e]" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('decisions')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer transition-colors"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg border border-[#e6e2da] hover:bg-[#faf9f6] text-xs font-medium text-[#44403c] cursor-pointer transition-colors"
               >
-                <span>View Final Verdict</span>
-                <ArrowRight size={14} className="text-slate-400" />
+                <span>Open decision summary</span>
+                <ArrowRight size={14} className="text-[#a8a29e]" />
               </button>
             </div>
           </section>

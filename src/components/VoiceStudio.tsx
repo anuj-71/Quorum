@@ -196,7 +196,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-xs font-bold text-[#17283b]">War Room Voice Debate</h4>
+              <h4 className="text-xs font-semibold text-[#1a1a18]">Audio playback</h4>
               <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase ${
                 isPlaying && !isPaused
                   ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 animate-pulse'
