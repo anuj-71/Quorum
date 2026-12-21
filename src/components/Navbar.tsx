@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 text-emerald-400 text-sm font-medium transition-all"
             onClick={onOpenAudit}
-            title="View Zero-Knowledge Isolation Proofs"
+            title="View Provider Request Log"
           >
             <ShieldCheck size={16} />
             <span>Audit Proof</span>

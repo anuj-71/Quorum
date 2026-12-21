@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { 
-  Play, Pause, Square, Mic, Radio, Volume2, 
+import {
+  Play, Pause, Square, Mic, Radio, Volume2,
   ChevronDown, ChevronUp, SkipBack, SkipForward,
   Cpu, Users, Briefcase, ShieldAlert
 } from 'lucide-react';
@@ -17,21 +17,21 @@ interface VoiceStudioProps {
 
 const getAgentIcon = (role: AgentRole) => {
   switch (role) {
-    case 'technical': return <Cpu size={14} className="text-[#1a146b]" />;
+    case 'technical': return <Cpu size={14} className="text-[#153e62]" />;
     case 'hr': return <Users size={14} className="text-[#00875a]" />;
     case 'hiring_manager': return <Briefcase size={14} className="text-[#b76e00]" />;
     case 'skeptic': return <ShieldAlert size={14} className="text-[#ba1a1a]" />;
-    default: return <Mic size={14} className="text-[#1a146b]" />;
+    default: return <Mic size={14} className="text-[#153e62]" />;
   }
 };
 
 const getAgentThemeBorder = (role: AgentRole) => {
   switch (role) {
-    case 'technical': return 'border-l-4 border-l-[#1a146b] bg-[#e7eefe]/40';
+    case 'technical': return 'border-l-4 border-l-[#153e62] bg-[#e7eefe]/40';
     case 'hr': return 'border-l-4 border-l-[#00875a] bg-[#e3fcef]/40';
     case 'hiring_manager': return 'border-l-4 border-l-[#b76e00] bg-[#fff0b3]/30';
     case 'skeptic': return 'border-l-4 border-l-[#ba1a1a] bg-[#ffebe6]/40';
-    default: return 'border-l-4 border-l-[#1a146b] bg-[#f9f9ff]';
+    default: return 'border-l-4 border-l-[#153e62] bg-[#f4f7fb]';
   }
 };
 
@@ -96,7 +96,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
       if (isPlaying && !isPaused && amplitude > 0) {
         for (let waveIdx = 0; waveIdx < 3; waveIdx++) {
           ctx.beginPath();
-          ctx.strokeStyle = waveIdx === 0 ? '#1a146b' : waveIdx === 1 ? '#312e81' : '#5654a8';
+          ctx.strokeStyle = waveIdx === 0 ? '#153e62' : waveIdx === 1 ? '#235983' : '#5654a8';
           ctx.globalAlpha = 0.85 - waveIdx * 0.25;
           ctx.lineWidth = 2.5 - waveIdx * 0.6;
 
@@ -184,32 +184,32 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
   const progressPercent = turns.length > 0 ? Math.round(((Math.max(0, activeTurnIndex) + 1) / turns.length) * 100) : 0;
 
   return (
-    <div className="flex flex-col bg-white border border-[#e2e8f8] rounded-lg overflow-hidden shadow-2xs transition-all">
+    <div className="flex flex-col bg-white border border-[#d9e3ee] rounded-lg overflow-hidden shadow-2xs transition-all">
       {/* Collapsible Slim Bar Header */}
-      <div 
+      <div
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between p-3 px-4 bg-[#f9f9ff] hover:bg-[#f0f3ff] transition-colors cursor-pointer select-none"
+        className="flex items-center justify-between p-3 px-4 bg-[#f4f7fb] hover:bg-[#edf3fa] transition-colors cursor-pointer select-none"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-6 h-6 rounded-md bg-[#e7eefe] flex items-center justify-center text-[#1a146b] shrink-0">
-            <Radio size={14} className={isPlaying && !isPaused ? 'animate-pulse text-[#ba1a1a]' : 'text-[#1a146b]'} />
+          <div className="w-6 h-6 rounded-md bg-[#e7eefe] flex items-center justify-center text-[#153e62] shrink-0">
+            <Radio size={14} className={isPlaying && !isPaused ? 'animate-pulse text-[#ba1a1a]' : 'text-[#153e62]'} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h4 className="text-xs font-bold text-[#151c27]">War Room Voice Debate</h4>
+              <h4 className="text-xs font-bold text-[#17283b]">War Room Voice Debate</h4>
               <span className={`text-[9px] font-mono px-1.5 py-0.2 rounded font-bold uppercase ${
-                isPlaying && !isPaused 
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 animate-pulse' 
-                  : isPaused 
-                  ? 'bg-amber-50 text-amber-800 border border-amber-200' 
-                  : 'bg-white text-[#474651] border border-[#e2e8f8]'
+                isPlaying && !isPaused
+                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 animate-pulse'
+                  : isPaused
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-white text-[#485a6f] border border-[#d9e3ee]'
               }`}>
                 {isPlaying && !isPaused ? '● Live Synthesizing' : isPaused ? '⏸ Paused' : 'Voice Synthesis'}
               </span>
             </div>
-            <p className="text-[10px] text-[#474651] truncate">
-              {isPlaying && currentSpeakerConfig 
-                ? `Speaking: ${currentSpeakerConfig.displayName} (${activeTurnIndex + 1}/${turns.length})` 
+            <p className="text-[10px] text-[#485a6f] truncate">
+              {isPlaying && currentSpeakerConfig
+                ? `Speaking: ${currentSpeakerConfig.displayName} (${activeTurnIndex + 1}/${turns.length})`
                 : 'Multi-agent text-to-speech cross-examination'}
             </p>
           </div>
@@ -221,11 +221,11 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
             type="button"
             onClick={handlePlayToggle}
             className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
-              isPlaying && !isPaused 
-                ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200' 
+              isPlaying && !isPaused
+                ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
                 : isPaused
                 ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                : 'bg-[#1a146b] hover:bg-[#312e81] text-white'
+                : 'bg-[#153e62] hover:bg-[#235983] text-white'
             }`}
           >
             {isPlaying && !isPaused ? <Pause size={11} /> : <Play size={11} />}
@@ -234,7 +234,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
 
           <button
             type="button"
-            className="text-xs font-semibold text-[#1a146b] px-2 py-1 rounded bg-white border border-[#e2e8f8] hover:border-[#1a146b] transition-all flex items-center gap-1"
+            className="text-xs font-semibold text-[#153e62] px-2 py-1 rounded bg-white border border-[#d9e3ee] hover:border-[#153e62] transition-all flex items-center gap-1"
           >
             <span>{isOpen ? 'Collapse' : 'Studio'}</span>
             {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -244,22 +244,22 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
 
       {/* Expanded Studio Body */}
       {isOpen && (
-        <div className="p-4 border-t border-[#e2e8f8] bg-white space-y-4 animate-in fade-in duration-200">
+        <div className="p-4 border-t border-[#d9e3ee] bg-white space-y-4 animate-in fade-in duration-200">
           {/* Playback Progress Indicator */}
-          <div className="space-y-1.5 bg-[#f9f9ff] p-3 rounded-lg border border-[#e2e8f8]">
+          <div className="space-y-1.5 bg-[#f4f7fb] p-3 rounded-lg border border-[#d9e3ee]">
             <div className="flex items-center justify-between text-[11px] font-mono">
-              <span className="font-semibold text-[#151c27] flex items-center gap-1.5">
-                <Volume2 size={13} className="text-[#1a146b]" />
+              <span className="font-semibold text-[#17283b] flex items-center gap-1.5">
+                <Volume2 size={13} className="text-[#153e62]" />
                 <span>Playback Progress</span>
               </span>
-              <span className="text-[#474651]">
-                Turn <strong className="text-[#1a146b]">{Math.max(0, activeTurnIndex) + 1}</strong> of <strong>{turns.length}</strong> ({progressPercent}%)
+              <span className="text-[#485a6f]">
+                Turn <strong className="text-[#153e62]">{Math.max(0, activeTurnIndex) + 1}</strong> of <strong>{turns.length}</strong> ({progressPercent}%)
               </span>
             </div>
-            
-            <div className="w-full h-2 bg-[#e2e8f8] rounded-full overflow-hidden relative">
-              <div 
-                className="h-full bg-gradient-to-r from-[#1a146b] to-[#312e81] rounded-full transition-all duration-300 ease-out"
+
+            <div className="w-full h-2 bg-[#d9e3ee] rounded-full overflow-hidden relative">
+              <div
+                className="h-full bg-gradient-to-r from-[#153e62] to-[#235983] rounded-full transition-all duration-300 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -267,16 +267,16 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
 
           {/* Active Speaker Spotlight Card */}
           {activeTurn && currentSpeakerConfig ? (
-            <div className={`p-3.5 rounded-lg border border-[#e2e8f8] flex flex-col gap-2.5 transition-all shadow-2xs ${getAgentThemeBorder(activeTurn.speaker)}`}>
+            <div className={`p-3.5 rounded-lg border border-[#d9e3ee] flex flex-col gap-2.5 transition-all shadow-2xs ${getAgentThemeBorder(activeTurn.speaker)}`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-white border border-[#e2e8f8] flex items-center justify-center shadow-2xs">
+                  <div className="w-8 h-8 rounded-lg bg-white border border-[#d9e3ee] flex items-center justify-center shadow-2xs">
                     {getAgentIcon(activeTurn.speaker)}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-[#151c27]">{currentSpeakerConfig.displayName}</span>
-                      <span className="text-[10px] text-[#474651] font-mono">({currentSpeakerConfig.title})</span>
+                      <span className="text-xs font-bold text-[#17283b]">{currentSpeakerConfig.displayName}</span>
+                      <span className="text-[10px] text-[#485a6f] font-mono">({currentSpeakerConfig.title})</span>
                     </div>
                     <span className="text-[10px] text-[#575e70]">{currentSpeakerConfig.focusArea}</span>
                   </div>
@@ -288,26 +288,26 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                     SPEAKING NOW
                   </span>
                 ) : (
-                  <span className="text-[10px] font-mono text-[#474651] bg-white px-2 py-0.5 rounded border border-[#e2e8f8]">
+                  <span className="text-[10px] font-mono text-[#485a6f] bg-white px-2 py-0.5 rounded border border-[#d9e3ee]">
                     Selected Speaker
                   </span>
                 )}
               </div>
 
               {/* Spoken Quote Preview */}
-              <div className="p-2.5 bg-white/90 rounded border border-[#e2e8f8] text-xs text-[#151c27] leading-relaxed italic line-clamp-2 font-light">
+              <div className="p-2.5 bg-white/90 rounded border border-[#d9e3ee] text-xs text-[#17283b] leading-relaxed italic line-clamp-2 font-light">
                 "{activeTurn.statement.replace(/Line \d+:/g, '').trim()}"
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-lg bg-[#f9f9ff] border border-[#e2e8f8] text-center text-xs text-[#474651]">
+            <div className="p-4 rounded-lg bg-[#f4f7fb] border border-[#d9e3ee] text-center text-xs text-[#485a6f]">
               Ready for playback. Select a turn or press Play to begin cross-examination synthesis.
             </div>
           )}
 
           {/* Interactive Turn Scrubbing Queue */}
           <div>
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#474651] mb-1.5 flex items-center justify-between">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#485a6f] mb-1.5 flex items-center justify-between">
               <span>Debate Turn Sequence</span>
               <span>Click turn to jump audio</span>
             </div>
@@ -321,9 +321,9 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                     type="button"
                     onClick={() => handleJumpToTurn(idx)}
                     className={`px-2.5 py-1.5 rounded-md border text-xs flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-                      isActive 
-                        ? 'bg-[#1a146b] text-white border-[#1a146b] font-semibold shadow-2xs' 
-                        : 'bg-[#f9f9ff] hover:bg-[#f0f3ff] text-[#151c27] border-[#e2e8f8]'
+                      isActive
+                        ? 'bg-[#153e62] text-white border-[#153e62] font-semibold shadow-2xs'
+                        : 'bg-[#f4f7fb] hover:bg-[#edf3fa] text-[#17283b] border-[#d9e3ee]'
                     }`}
                   >
                     <span className="font-mono text-[10px]">T{idx + 1}</span>
@@ -335,18 +335,18 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
           </div>
 
           {/* Audio Waveform Canvas */}
-          <div className="w-full bg-[#f9f9ff] border border-[#e2e8f8] rounded-md p-1.5 flex items-center justify-center h-14">
+          <div className="w-full bg-[#f4f7fb] border border-[#d9e3ee] rounded-md p-1.5 flex items-center justify-center h-14">
             <canvas ref={canvasRef} width={420} height={48} className="w-full h-full" />
           </div>
 
           {/* Full Playback Control Bar */}
-          <div className="flex items-center justify-between pt-2 border-t border-[#e2e8f8]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#d9e3ee]">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={handlePrevTurn}
                 disabled={activeTurnIndex <= 0}
-                className="p-2 rounded-md bg-white border border-[#e2e8f8] text-[#474651] hover:text-[#1a146b] hover:border-[#1a146b] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
+                className="p-2 rounded-md bg-white border border-[#d9e3ee] text-[#485a6f] hover:text-[#153e62] hover:border-[#153e62] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
                 title="Previous Turn"
               >
                 <SkipBack size={13} />
@@ -356,11 +356,11 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                 type="button"
                 onClick={handlePlayToggle}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer shadow-xs ${
-                  isPlaying && !isPaused 
-                    ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200' 
+                  isPlaying && !isPaused
+                    ? 'bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200'
                     : isPaused
                     ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                    : 'bg-[#1a146b] hover:bg-[#312e81] text-white'
+                    : 'bg-[#153e62] hover:bg-[#235983] text-white'
                 }`}
               >
                 {isPlaying && !isPaused ? <Pause size={13} /> : <Play size={13} />}
@@ -371,7 +371,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                 type="button"
                 onClick={handleNextTurn}
                 disabled={activeTurnIndex >= turns.length - 1}
-                className="p-2 rounded-md bg-white border border-[#e2e8f8] text-[#474651] hover:text-[#1a146b] hover:border-[#1a146b] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
+                className="p-2 rounded-md bg-white border border-[#d9e3ee] text-[#485a6f] hover:text-[#153e62] hover:border-[#153e62] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
                 title="Next Turn"
               >
                 <SkipForward size={13} />
@@ -381,7 +381,7 @@ export const VoiceStudio: React.FC<VoiceStudioProps> = ({
                 type="button"
                 onClick={handleStop}
                 disabled={!isPlaying && !isPaused}
-                className="p-2 rounded-md bg-white border border-[#e2e8f8] text-[#474651] hover:text-rose-700 hover:border-rose-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
+                className="p-2 rounded-md bg-white border border-[#d9e3ee] text-[#485a6f] hover:text-rose-700 hover:border-rose-300 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-all"
                 title="Stop & Reset"
               >
                 <Square size={13} />

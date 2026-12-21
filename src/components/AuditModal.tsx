@@ -13,16 +13,16 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose, logs })
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200 font-sans">
-      <div className="bg-white border border-[#e2e8f8] rounded-xl max-w-3xl w-full flex flex-col shadow-2xl overflow-hidden text-[#151c27]">
+      <div className="bg-white border border-[#d9e3ee] rounded-xl max-w-3xl w-full flex flex-col shadow-2xl overflow-hidden text-[#17283b]">
         {/* Header */}
-        <div className="p-4 px-5 border-b border-[#e2e8f8] flex items-center justify-between bg-[#f9f9ff]">
+        <div className="p-4 px-5 border-b border-[#d9e3ee] flex items-center justify-between bg-[#f4f7fb]">
           <div className="flex items-center gap-2">
             <ShieldCheck size={18} className="text-[#00875a]" />
-            <h3 className="text-sm font-bold text-[#151c27]">Zero-Knowledge Isolation Proof & Telemetry</h3>
+            <h3 className="text-sm font-bold text-[#17283b]">Provider request log</h3>
           </div>
-          <button 
-            type="button" 
-            className="p-1 rounded text-[#474651] hover:text-[#151c27] hover:bg-white transition-colors cursor-pointer" 
+          <button
+            type="button"
+            className="p-1 rounded text-[#485a6f] hover:text-[#17283b] hover:bg-white transition-colors cursor-pointer"
             onClick={onClose}
           >
             <X size={16} />
@@ -32,21 +32,22 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose, logs })
         {/* Body */}
         <div className="p-5 space-y-4 text-xs">
           {/* Isolation Banner */}
-          <div className="flex items-start gap-3 p-3.5 bg-[#f0f3ff] rounded-lg border border-[#e2e8f8]">
-            <Lock size={20} className="text-[#1a146b] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 p-3.5 bg-[#edf3fa] rounded-lg border border-[#d9e3ee]">
+            <Lock size={20} className="text-[#153e62] shrink-0 mt-0.5" />
             <div>
-              <div className="font-bold text-[#1a146b] text-xs">PROVABLE ZERO-KNOWLEDGE AGENT ISOLATION</div>
-              <div className="text-xs text-[#474651] mt-0.5 leading-relaxed">
-                Stage 1 Agent calls are dispatched as separate, parallel HTTP payloads with zero shared memory or cross-agent context before the debate round.
+              <div className="font-bold text-[#153e62] text-xs">Independent panel requests</div>
+              <div className="text-xs text-[#485a6f] mt-0.5 leading-relaxed">
+                Stage 1 Agent calls are dispatched as separate, parallel HTTP payloads with no prior panel replies before the debate round.
               </div>
             </div>
           </div>
 
           {/* Audit Logs Table */}
-          <div className="border border-[#e2e8f8] rounded-lg overflow-hidden">
+          <div className="border border-[#d9e3ee] rounded-lg overflow-x-auto">
+            {!logs.length && <p className="p-3">No live panel requests in this session.</p>}
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#f9f9ff] border-b border-[#e2e8f8] text-[#474651] font-mono text-[10px] uppercase">
+                <tr className="bg-[#f4f7fb] border-b border-[#d9e3ee] text-[#485a6f] font-mono text-[10px] uppercase">
                   <th className="py-2.5 px-3">Pipeline Stage</th>
                   <th className="py-2.5 px-3">Target</th>
                   <th className="py-2.5 px-3">Dispatched</th>
@@ -55,25 +56,25 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose, logs })
                   <th className="py-2.5 px-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e8f8] font-mono text-[11px]">
+              <tbody className="divide-y divide-[#d9e3ee] font-mono text-[11px]">
                 {logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#f9f9ff]">
-                    <td className="py-2 px-3 text-[#1a146b] font-medium">{log.callType}</td>
+                  <tr key={log.id} className="hover:bg-[#f4f7fb]">
+                    <td className="py-2 px-3 text-[#153e62] font-medium">{log.callType}</td>
                     <td className="py-2 px-3">
                       {log.agentRole ? (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#f0f3ff] text-[#1a146b] border border-[#e2e8f8]">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#edf3fa] text-[#153e62] border border-[#d9e3ee]">
                           {log.agentRole.toUpperCase()}
                         </span>
                       ) : (
-                        <span className="text-[#474651]">GLOBAL</span>
+                        <span className="text-[#485a6f]">GLOBAL</span>
                       )}
                     </td>
-                    <td className="py-2 px-3 text-[#474651]">{new Date(log.dispatchedAt).toLocaleTimeString()}</td>
-                    <td className="py-2 px-3 font-semibold text-[#151c27]">{log.durationMs}ms</td>
-                    <td className="py-2 px-3 text-[#474651]">{log.inputTokenCount} / {log.outputTokenCount}</td>
+                    <td className="py-2 px-3 text-[#485a6f]">{new Date(log.dispatchedAt).toLocaleTimeString()}</td>
+                    <td className="py-2 px-3 font-semibold text-[#17283b]">{log.durationMs}ms</td>
+                    <td className="py-2 px-3 text-[#485a6f]">{log.inputTokenCount ?? '-'} / {log.outputTokenCount ?? '-'}</td>
                     <td className="py-2 px-3">
                       <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold text-[10px]">
-                        <CheckCircle2 size={11} /> VERIFIED
+                        <CheckCircle2 size={11} /> Completed
                       </span>
                     </td>
                   </tr>
@@ -82,17 +83,17 @@ export const AuditModal: React.FC<AuditModalProps> = ({ isOpen, onClose, logs })
             </table>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[#474651] text-[11px]">
-            <Cpu size={13} className="text-[#1a146b]" />
-            <span>All prompt payloads and completions conform to IEEE-compliant auditability standards.</span>
+          <div className="flex items-center gap-1.5 text-[#485a6f] text-[11px]">
+            <Cpu size={13} className="text-[#153e62]" />
+            <span>Token counts are reported by the provider when available.</span>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-4 px-5 border-t border-[#e2e8f8] flex justify-end bg-[#f9f9ff]">
-          <button 
-            type="button" 
-            className="px-4 py-1.5 rounded-md bg-[#1a146b] hover:bg-[#312e81] text-white text-xs font-semibold shadow-xs cursor-pointer"
+        <div className="p-4 px-5 border-t border-[#d9e3ee] flex justify-end bg-[#f4f7fb]">
+          <button
+            type="button"
+            className="px-4 py-1.5 rounded-md bg-[#153e62] hover:bg-[#235983] text-white text-xs font-semibold shadow-xs cursor-pointer"
             onClick={onClose}
           >
             Close Audit Inspector

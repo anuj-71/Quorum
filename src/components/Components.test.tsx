@@ -22,7 +22,7 @@ describe('UI Components (Stages 1, 2, and 3)', () => {
 
     expect(html).toContain('Dr. Evelyn Vance');
     expect(html).toContain('Victor &quot;The Inquisitor&quot; Thorne');
-    expect(html).toContain('Zero-Knowledge Token Isolation');
+    expect(html).toContain('Independent Panel Review');
   });
 
   it('renders Stage 2 StanceRadar with agent score drifts', () => {

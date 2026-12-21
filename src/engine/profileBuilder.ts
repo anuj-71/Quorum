@@ -35,7 +35,7 @@ ${transcriptRawText}
         return {
           id: `cand-${Date.now()}`,
           name: parsed.name || nameHint || extractNameFromResume(resumeLines),
-          targetRole: parsed.targetRole || roleHint || 'AI Engineer — Agentic Systems',
+          targetRole: parsed.targetRole || roleHint || 'AI Engineer: Agentic Systems',
           archetypeTitle: parsed.archetypeTitle || 'Extracted Profile',
           archetypeDescription: parsed.archetypeDescription || 'Extracted from submitted resume and interview transcript.',
           experienceYears: parsed.experienceYears || 3,
@@ -81,15 +81,15 @@ export function parseProfileFromRawText(
   const isAnanya = resumeRawText.toLowerCase().includes('ananya') || transcriptRawText.toLowerCase().includes('ananya');
 
   const name = isRohan ? 'Rohan Malhotra' : isAnanya ? 'Ananya Iyer' : (nameHint || extractNameFromResume(resumeLines));
-  const targetRole = roleHint || 'AI Engineer — Agentic Systems (Freight Operations)';
+  const targetRole = roleHint || 'AI Engineer: Agentic Systems (Freight Operations)';
   const currentCompany = isRohan ? 'Voltrix Logistics Tech' : isAnanya ? 'Bridgepoint Systems' : 'Tech Systems';
   const education = isRohan ? 'B.Tech Computer Science, 2022' : isAnanya ? 'B.E. Information Technology, 2019' : 'B.S. Computer Science';
   const experienceYears = isRohan ? 3.5 : isAnanya ? 6 : 4;
 
-  const archetypeTitle = isRohan 
-    ? '⚡ The Fast-Moving Agent Builder' 
-    : isAnanya 
-    ? '🛡️ The Production-Disciplined Generalist' 
+  const archetypeTitle = isRohan
+    ? '⚡ The Fast-Moving Agent Builder'
+    : isAnanya
+    ? '🛡️ The Production-Disciplined Generalist'
     : 'Custom Candidate';
 
   const archetypeDescription = isRohan

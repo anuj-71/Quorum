@@ -1,5 +1,5 @@
 /**
- * ApiKeyModal — REMOVED
+ * ApiKeyModal: REMOVED
  *
  * The API key is now managed server-side only.
  * GEMINI_API_KEY lives exclusively in server/.env (gitignored).

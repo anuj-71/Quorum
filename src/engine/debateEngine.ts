@@ -1,6 +1,6 @@
-import type { AgentOpinion, AgentRole, CandidateProfile, DebateTurn, EvidenceQuote } from '../types';
+import type { AgentOpinion, AgentRole, CandidateProfile, DebateTurn } from '../types';
 import { executeLlmCall } from './llmClient';
-import { PROMPTS } from '../data/defaultPrompts';
+const DEBATE_SYSTEM = 'Play the panel role specified in the prompt. Respond to the stated question using only the provided evidence. Output a single debate turn matching the requested JSON structure.';
 import { validateQuotesList } from './citationValidator';
 
 /**
@@ -107,14 +107,9 @@ Or if revising score:
 }
 `.trim();
 
-    let systemPrompt = PROMPTS.technicalAgent;
-    if (step.speaker === 'hr') systemPrompt = PROMPTS.hrAgent;
-    if (step.speaker === 'hiring_manager') systemPrompt = PROMPTS.hiringManagerAgent;
-    if (step.speaker === 'skeptic') systemPrompt = PROMPTS.skepticAgent;
-
     let parsedTurn: DebateTurn | null = null;
     try {
-      const { text } = await executeLlmCall(promptPayload, systemPrompt, {
+      const { text } = await executeLlmCall(promptPayload, DEBATE_SYSTEM, {
         callType: 'DEBATE_TURN',
         agentRole: step.speaker
       });
@@ -142,257 +137,15 @@ Or if revising score:
           }
         }
       }
-    } catch {
-      // LLM execution failed or API key not present
+    } catch (error) {
+      throw new Error('A debate turn failed.', { cause: error });
     }
-
-    // Explicit demo fallback only when no live LLM call returned data
-    if (!parsedTurn) {
-      parsedTurn = generateDemoFallbackTurn(candidate, opinions, step, turns, currentScores);
-      if (parsedTurn.stanceShift?.newScore !== undefined) {
-        currentScores[step.speaker] = parsedTurn.stanceShift.newScore;
-      }
-    }
+    if (!parsedTurn) throw new Error('A debate response was incomplete.');
 
     turns.push(parsedTurn);
   }
 
   return turns;
-}
-
-/**
- * Clearly labeled offline fallback generator.
- * Used strictly as a demo placeholder when no active LLM API key is configured.
- */
-function generateDemoFallbackTurn(
-  candidate: CandidateProfile,
-  opinions: Record<AgentRole, AgentOpinion>,
-  step: { speaker: AgentRole; target: AgentRole; round: number },
-  existingTurns: DebateTurn[],
-  currentScores: Record<AgentRole, number>
-): DebateTurn {
-  const isRohan = candidate.name.toLowerCase().includes('rohan');
-  const isAnanya = candidate.name.toLowerCase().includes('ananya');
-
-  const turnId = `demo-fallback-turn-${Date.now()}-${existingTurns.length}`;
-  const baseTurn: DebateTurn = {
-    id: turnId,
-    roundNumber: step.round,
-    speaker: step.speaker,
-    targetAgent: step.target,
-    action: 'CHALLENGE',
-    statement: `[DEMO FALLBACK] As ${step.speaker}, reviewing initial evaluations and source transcript for ${candidate.name}.`,
-    citedQuotes: [],
-    audioDurationSec: 14
-  };
-
-  if (isRohan) {
-    if (step.speaker === 'skeptic' && step.target === 'technical') {
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'Fine — “sole architect” is probably too strong. I led the design, she built most of the production version.',
-          source: 'transcript',
-          lineNumber: 24,
-          relevanceScore: 1.0,
-          verifiability: 'VERIFIED',
-          commentary: 'Credit misattribution acknowledged in interview.'
-        },
-        {
-          quoteText: 'No formal study, just tuned it as things broke.',
-          source: 'transcript',
-          lineNumber: 14,
-          relevanceScore: 0.95,
-          verifiability: 'VERIFIED',
-          commentary: 'Lack of rigorous benchmark evaluation.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'CHALLENGE',
-        statement:
-          'Evelyn, you praised his architectural claims, but look at Transcript Line 24. Rohan claimed to be the "sole architect", but admitted Priya built most of the production version. More critically on Line 14: his model routing had "no formal study, just tuned as things broke." That is unmeasured trial-and-error.',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText)
-      };
-    }
-
-    if (step.speaker === 'technical' && step.target === 'skeptic') {
-      const prevScore = currentScores.technical;
-      const newScore = 7.2;
-      return {
-        ...baseTurn,
-        action: 'CONCEDE',
-        statement:
-          'Victor, I must concede to your audit on Line 14. Tuning model routing ad-hoc without formal eval sets on freight invoices creates hidden failure loops. I am revising my score down from 8.4 to 7.2.',
-        citedQuotes: [],
-        stanceShift: {
-          previousScore: prevScore,
-          newScore: newScore,
-          reasonForShift: 'Conceded that unmeasured heuristics and lack of formal eval sets create production risk.'
-        }
-      };
-    }
-
-    if (step.speaker === 'hr' && step.target === 'hiring_manager') {
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'Teammate wanted to hardcode more categories up front. I pushed for the agent approach. We went with mine.',
-          source: 'transcript',
-          lineNumber: 18,
-          relevanceScore: 0.9,
-          verifiability: 'VERIFIED',
-          commentary: 'Friction handling technical disagreement.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'CHALLENGE',
-        statement:
-          'Sarah, we cannot ignore the flight risk and collaboration friction. On Transcript Line 18, when a teammate disagreed on failure categories, Rohan forced his approach unilaterally. Combined with 3 jobs in 3.5 years (Line 34), retention is a major concern.',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText)
-      };
-    }
-
-    if (step.speaker === 'hiring_manager' && step.target === 'technical') {
-      const prevScore = currentScores.hiring_manager;
-      const newScore = 5.5;
-      return {
-        ...baseTurn,
-        action: 'CONCEDE',
-        statement:
-          'Marcus and Victor make valid points. High delivery velocity is quickly wiped out if a hire creates team attrition and jumps ship in 12 months. Given the routing fragility and retention risk, I am dropping my score to 5.5.',
-        citedQuotes: [],
-        stanceShift: {
-          previousScore: prevScore,
-          newScore: newScore,
-          reasonForShift: 'Conceded that high flight risk and unmeasured routing reduce net ROI.'
-        }
-      };
-    }
-
-    if (step.speaker === 'skeptic' && step.target === 'hiring_manager') {
-      return {
-        ...baseTurn,
-        action: 'COUNTER_EVIDENCE',
-        statement:
-          'Sarah, the consensus is now clear. Both the technical foundation and the collaboration signals fail the bar required for autonomous freight exception handling. I maintain an Immediate Veto.',
-        citedQuotes: []
-      };
-    }
-  }
-
-  if (isAnanya) {
-    if (step.speaker === 'skeptic' && step.target === 'technical') {
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'That’s a real gap relative to what this role needs, and I’d rather say that clearly than talk around it.',
-          source: 'transcript',
-          lineNumber: 11,
-          relevanceScore: 0.95,
-          verifiability: 'VERIFIED',
-          commentary: 'Explicit admission of multi-agent framework gap.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'CHALLENGE',
-        statement:
-          'Evelyn, while Ananya is honest, Transcript Line 11 confirms she has zero production LangGraph or multi-agent experience. At Cargonet AI, freight exception pipelines are already live. Can we afford the ramp-up time?',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText)
-      };
-    }
-
-    if (step.speaker === 'technical' && step.target === 'skeptic') {
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'Second, I proposed a pre-deploy checklist for prompt changes: a lightweight review step plus a small eval set to run before anything ships.',
-          source: 'transcript',
-          lineNumber: 21,
-          relevanceScore: 0.95,
-          verifiability: 'VERIFIED',
-          commentary: 'High rigor in production regression testing.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'DEFEND',
-        statement:
-          'Victor, her core Python, FastAPI, and data pipeline fundamentals are rock-solid (Resume Line 12). Framework APIs like LangGraph can be learned in two weeks, whereas her production discipline in managing prompt regressions (Transcript Line 21) is much harder to teach.',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText)
-      };
-    }
-
-    if (step.speaker === 'hr' && step.target === 'hiring_manager') {
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'I want to be upfront about this — it was based on internal review, not a formal benchmark...',
-          source: 'transcript',
-          lineNumber: 8,
-          relevanceScore: 0.98,
-          verifiability: 'VERIFIED',
-          commentary: 'Refusal to inflate achievements.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'SUPPORT',
-        statement:
-          'Sarah, Ananya\'s self-awareness and integrity are extraordinary. On Line 8, she proactively corrected an informal 40% efficiency claim rather than taking undue credit. Her 6-year tenure also signals stability.',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText)
-      };
-    }
-
-    if (step.speaker === 'hiring_manager' && step.target === 'technical') {
-      const prevScore = currentScores.hiring_manager;
-      const newScore = 8.5;
-      const rawQuotes: Partial<EvidenceQuote>[] = [
-        {
-          quoteText: 'I’d start by reading through your existing planner/executor/reviewer code directly... pair with someone on a small bug fix first...',
-          source: 'transcript',
-          lineNumber: 14,
-          relevanceScore: 0.95,
-          verifiability: 'VERIFIED',
-          commentary: 'Pragmatic, structured ramp-up methodology.'
-        }
-      ];
-
-      return {
-        ...baseTurn,
-        action: 'SUPPORT',
-        statement:
-          'Marcus and Evelyn, I agree. Look at Transcript Line 14: her ramp-up plan is pragmatic—she reads the codebase directly and pairs on bug fixes. Her incident ownership makes her a lower production risk. I am raising my score from 7.5 to 8.5.',
-        citedQuotes: validateQuotesList(rawQuotes, candidate.resumeRawText, candidate.transcriptRawText),
-        stanceShift: {
-          previousScore: prevScore,
-          newScore: newScore,
-          reasonForShift: 'Verified that production incident rigor and clear ramp-up plan outweigh initial framework unfamiliarity.'
-        }
-      };
-    }
-
-    if (step.speaker === 'skeptic' && step.target === 'hiring_manager') {
-      return {
-        ...baseTurn,
-        action: 'SUPPORT',
-        statement:
-          'Sarah, my audit confirms zero uncorroborated metrics or exaggerated claims. Her veracity is verified. I endorse a Strong Hire.',
-        citedQuotes: []
-      };
-    }
-  }
-
-  // Generic dynamic fallback
-  const speakerInitial = opinions[step.speaker];
-  return {
-    ...baseTurn,
-    action: 'CHALLENGE',
-    statement: `[DEMO FALLBACK] Addressing @${step.target.toUpperCase()}: From my initial analysis (Score: ${speakerInitial?.score || 5}/10), we must closely examine how the candidate handles production edge cases.`,
-    citedQuotes: []
-  };
 }
 
 export async function handleRecruiterInterjection(
@@ -430,7 +183,7 @@ OUTPUT VALID JSON ONLY:
 
   let turn1: DebateTurn | null = null;
   try {
-    const { text } = await executeLlmCall(prompt1, PROMPTS.hiringManagerAgent, {
+    const { text } = await executeLlmCall(prompt1, DEBATE_SYSTEM, {
       callType: 'RECRUITER_INTERJECTION',
       agentRole: 'hiring_manager'
     });
@@ -449,20 +202,10 @@ OUTPUT VALID JSON ONLY:
         };
       }
     }
-  } catch {}
-
-  if (!turn1) {
-    turn1 = {
-      id: `interject-${Date.now()}-1`,
-      roundNumber: nextRound,
-      speaker: 'hiring_manager',
-      targetAgent: 'technical',
-      action: 'CLARIFY',
-      statement: `Addressing the Recruiter's question ("${userQuestion}"): If we establish a strict 90-day milestone review tied directly to team collaboration and code reviews, it mitigates the upfront delivery risk while testing alignment in practice.`,
-      citedQuotes: [],
-      audioDurationSec: 15
-    };
+  } catch (error) {
+    throw new Error('The panel could not answer the question.', { cause: error });
   }
+  if (!turn1) throw new Error('The panel response was incomplete.');
   results.push(turn1);
 
   // Sequential Call 2: HR reacts to BOTH Recruiter question and Hiring Manager's response
@@ -485,7 +228,7 @@ OUTPUT VALID JSON ONLY:
 
   let turn2: DebateTurn | null = null;
   try {
-    const { text } = await executeLlmCall(prompt2, PROMPTS.hrAgent, {
+    const { text } = await executeLlmCall(prompt2, DEBATE_SYSTEM, {
       callType: 'RECRUITER_INTERJECTION',
       agentRole: 'hr'
     });
@@ -504,20 +247,10 @@ OUTPUT VALID JSON ONLY:
         };
       }
     }
-  } catch {}
-
-  if (!turn2) {
-    turn2 = {
-      id: `interject-${Date.now()}-2`,
-      roundNumber: nextRound,
-      speaker: 'hr',
-      targetAgent: 'hiring_manager',
-      action: 'CHALLENGE',
-      statement: `Even under probationary terms, we must assign an external senior engineering mentor outside their direct reporting line to ensure objective psychological safety check-ins every two weeks.`,
-      citedQuotes: [],
-      audioDurationSec: 14
-    };
+  } catch (error) {
+    throw new Error('The panel could not answer the question.', { cause: error });
   }
+  if (!turn2) throw new Error('The panel response was incomplete.');
   results.push(turn2);
 
   return results;

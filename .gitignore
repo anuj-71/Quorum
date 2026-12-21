@@ -31,3 +31,9 @@ dist-ssr
 .env.test.local
 .env.production.local
 !.env.example
+
+# Generated client build and local credentials
+/dist/
+*.tsbuildinfo
+.env.*
+!.env.example
