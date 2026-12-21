@@ -32,9 +32,15 @@ ${transcriptRawText}
     if (text && text !== '{}') {
       const parsed = JSON.parse(text);
       if (parsed.skills && Array.isArray(parsed.skills)) {
+        const cleanedParsedName =
+          typeof parsed.name === 'string' &&
+          parsed.name.trim() &&
+          !/^(unknown|n\/a|none|candidate|not provided|anonymous)$/i.test(parsed.name.trim())
+            ? parsed.name.trim()
+            : '';
         return {
           id: `cand-${Date.now()}`,
-          name: parsed.name || nameHint || extractNameFromResume(resumeLines),
+          name: cleanedParsedName || nameHint?.trim() || extractNameFromResume(resumeLines),
           targetRole: parsed.targetRole || roleHint || 'AI Engineer: Agentic Systems',
           archetypeTitle: parsed.archetypeTitle || 'Extracted Profile',
           archetypeDescription: parsed.archetypeDescription || 'Extracted from submitted resume and interview transcript.',

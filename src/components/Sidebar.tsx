@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   LayoutDashboard, Users, Bot, MessageSquare, Scale,
-  FileText, ShieldCheck, Wifi, Plus, Trophy, Briefcase
+  FileText, ShieldCheck, Wifi, Plus, Trophy, Briefcase, Loader2, Menu, X
 } from 'lucide-react';
 import type { CandidateProfile } from '../types';
 
@@ -11,7 +11,7 @@ interface SidebarProps {
   activeView: ActiveNavView;
   onSelectView: (view: ActiveNavView) => void;
   candidate: CandidateProfile | null;
-  serverMode: 'LIVE_GEMINI' | 'OFFLINE_DEMO' | null;
+  serverMode: 'LIVE_GEMINI' | 'OFFLINE_DEMO' | 'WAKING' | null;
   onOpenUpload: () => void;
   onOpenAudit: () => void;
   onOpenCompare?: () => void;
@@ -28,121 +28,201 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenCompare,
   onOpenJobDescription
 }) => {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
   const navItems = [
-    { id: 'dashboard' as ActiveNavView, label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'dashboard' as ActiveNavView, label: 'Overview', icon: LayoutDashboard },
     { id: 'candidates' as ActiveNavView, label: 'Candidates', icon: Users },
-    { id: 'aipanel' as ActiveNavView, label: 'AI Panel (Stage 1)', icon: Bot },
-    { id: 'debates' as ActiveNavView, label: 'Panel Debates (Stage 2)', icon: MessageSquare },
-    { id: 'decisions' as ActiveNavView, label: 'Decisions (Stage 3)', icon: Scale },
+    { id: 'aipanel' as ActiveNavView, label: 'AI Panel', stage: '1', icon: Bot },
+    { id: 'debates' as ActiveNavView, label: 'Panel Debates', stage: '2', icon: MessageSquare },
+    { id: 'decisions' as ActiveNavView, label: 'Decisions', stage: '3', icon: Scale },
     { id: 'evidence' as ActiveNavView, label: 'Evidence Room', icon: FileText },
   ];
 
+  const handleNav = (id: ActiveNavView) => {
+    onSelectView(id);
+    setMobileOpen(false);
+  };
+
+  const statusMeta =
+    serverMode === 'LIVE_GEMINI'
+      ? { label: 'Gemini Live', dot: 'bg-emerald-500', cls: 'text-emerald-800 border-emerald-200 bg-emerald-50/80' }
+      : serverMode === 'WAKING'
+      ? { label: 'Waking server…', dot: 'bg-amber-500 animate-pulse', cls: 'text-amber-800 border-amber-200 bg-amber-50' }
+      : serverMode === 'OFFLINE_DEMO'
+      ? { label: 'Sample mode', dot: 'bg-slate-400', cls: 'text-slate-700 border-slate-200 bg-slate-50' }
+      : { label: 'Checking server', dot: 'bg-slate-400 animate-pulse', cls: 'text-slate-600 border-slate-200 bg-slate-50' };
+
   return (
-    <aside className="w-full md:w-64 bg-[#f4f7fb] border-r border-[#d9e3ee] flex flex-col justify-between md:h-dvh p-3 md:p-4 md:overflow-y-auto select-none shrink-0 font-sans">
-      {/* Top Section */}
-      <div className="flex flex-col gap-2 md:gap-6">
-        {/* Brand Header */}
-        <div className="flex items-center gap-3 px-2">
-          <div className="w-8 h-8 rounded-lg bg-[#153e62] flex items-center justify-center text-white shadow-2xs font-mono font-bold text-sm">
-            🏛️
+    <>
+      {/* Mobile Header Strip */}
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200 shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-[#1e3a5f] flex items-center justify-center text-white">
+            <Scale size={15} />
           </div>
-          <div>
-            <h1 className="text-sm font-bold tracking-tight text-[#17283b]">Quorum</h1>
-            <p className="text-[10px] text-[#485a6f]">Multi-Agent Deliberation Panel</p>
-          </div>
+          <span className="text-sm font-bold tracking-tight text-slate-900">Quorum</span>
         </div>
-
-        {/* Primary Action Button */}
-        <button
-          type="button"
-          onClick={onOpenUpload}
-          className="w-full flex items-center justify-center gap-2 bg-[#153e62] hover:bg-[#235983] text-white py-2 px-3 rounded-md text-xs font-semibold shadow-xs transition-all cursor-pointer"
-        >
-          <Plus size={14} />
-          <span>New Interview</span>
-        </button>
-
-        {/* Navigation Links */}
-        <nav aria-label="Workspace" className="flex md:flex-col flex-wrap gap-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                aria-current={isActive ? 'page' : undefined}
-                type="button"
-                onClick={() => onSelectView(item.id)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer text-left ${
-                  isActive
-                    ? 'bg-white text-[#153e62] shadow-2xs font-semibold border border-[#d9e3ee]'
-                    : 'text-[#485a6f] hover:text-[#17283b] hover:bg-white/60'
-                }`}
-              >
-                <Icon size={16} className={isActive ? 'text-[#153e62]' : 'text-[#575e70]'} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-
-      {/* Bottom Section */}
-      <div className="hidden md:flex flex-col gap-3 pt-3 border-t border-[#d9e3ee]">
-        {/* Candidate Context Pill */}
-        {candidate && (
-          <div className="p-2.5 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-[9px] font-mono text-[#575e70] uppercase font-bold">Active Subject</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            </div>
-            <div className="text-xs font-bold text-[#17283b] truncate">{candidate.name}</div>
-            <div className="text-[10px] text-[#485a6f] truncate">{candidate.targetRole}</div>
-          </div>
-        )}
-
-        {/* Utilities & Modals */}
-        <div className="flex flex-col gap-1">
-          {onOpenJobDescription && (
-            <button
-              type="button"
-              onClick={onOpenJobDescription}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[11px] text-[#485a6f] hover:text-[#153e62] hover:bg-white transition-colors cursor-pointer text-left"
-            >
-              <Briefcase size={14} className="text-[#153e62]" />
-              <span>Job Spec (02_JD.pdf)</span>
-            </button>
-          )}
-
-          {onOpenCompare && (
-            <button
-              type="button"
-              onClick={onOpenCompare}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[11px] text-[#485a6f] hover:text-[#153e62] hover:bg-white transition-colors cursor-pointer text-left"
-            >
-              <Trophy size={14} className="text-amber-600" />
-              <span>Compare Candidates A vs B</span>
-            </button>
-          )}
-
+        <div className="flex items-center gap-2">
+          <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-semibold border ${statusMeta.cls}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
+            {statusMeta.label}
+          </span>
           <button
             type="button"
-            onClick={onOpenAudit}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[11px] text-[#485a6f] hover:text-[#153e62] hover:bg-white transition-colors cursor-pointer text-left"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((v) => !v)}
+            className="p-1.5 rounded-md border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer"
           >
-            <ShieldCheck size={14} className="text-emerald-600" />
-            <span>Provider request log</span>
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
-
-          {/* Permanent Live Gemini API Indicator (Zero user input needed) */}
-          <div
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[11px] font-semibold border text-emerald-800 border-emerald-300 bg-emerald-50 shadow-2xs select-none"
-          >
-            <Wifi size={13} className="text-emerald-600 shrink-0" />
-            <span>{serverMode === 'LIVE_GEMINI' ? 'Gemini configured' : 'Sample mode'}</span>
-          </div>
         </div>
       </div>
-    </aside>
+
+      {/* Desktop Sidebar + Mobile Drawer */}
+      <aside
+        className={`${
+          mobileOpen ? 'flex fixed inset-y-0 left-0 z-50 w-64 shadow-2xl' : 'hidden md:flex'
+        } md:w-64 bg-white border-r border-slate-200 flex-col justify-between md:h-dvh p-4 overflow-y-auto shrink-0 font-sans`}
+      >
+        <div className="flex flex-col gap-5">
+          {/* Brand */}
+          <div className="flex items-center justify-between px-1">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-lg bg-[#1e3a5f] flex items-center justify-center text-white shadow-2xs">
+                <Scale size={16} aria-hidden="true" />
+              </div>
+              <div>
+                <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-tight">Quorum</h1>
+                <p className="text-[11px] text-slate-500 leading-tight">Panel Deliberation</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden p-1 rounded text-slate-500 hover:bg-slate-100 cursor-pointer"
+              aria-label="Close menu"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          {/* Primary Action */}
+          <button
+            type="button"
+            onClick={() => { setMobileOpen(false); onOpenUpload(); }}
+            className="w-full flex items-center justify-center gap-2 bg-[#1e3a5f] hover:bg-[#162d4a] text-white py-2.5 px-3 rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+          >
+            <Plus size={15} />
+            <span>New Interview</span>
+          </button>
+
+          {/* Navigation */}
+          <nav aria-label="Workspace" className="flex flex-col gap-0.5">
+            <div className="px-2.5 pb-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400">
+              Workflow
+            </div>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  aria-current={isActive ? 'page' : undefined}
+                  type="button"
+                  onClick={() => handleNav(item.id)}
+                  className={`flex items-center justify-between px-2.5 py-2 rounded-lg text-[13px] transition-colors cursor-pointer text-left ${
+                    isActive
+                      ? 'bg-slate-100 text-[#1e3a5f] font-semibold'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50 font-medium'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Icon size={16} className={isActive ? 'text-[#1e3a5f]' : 'text-slate-400'} />
+                    <span>{item.label}</span>
+                  </span>
+                  {item.stage && (
+                    <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                      isActive ? 'bg-white text-[#1e3a5f] border border-slate-200' : 'text-slate-400'
+                    }`}>
+                      {item.stage}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Bottom Section */}
+        <div className="flex flex-col gap-3 pt-4 border-t border-slate-200 mt-4">
+          {candidate && (
+            <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-mono text-slate-400 uppercase font-semibold">Active Subject</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              </div>
+              <div className="text-xs font-semibold text-slate-900 truncate">{candidate.name}</div>
+              <div className="text-[11px] text-slate-500 truncate">{candidate.targetRole}</div>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-0.5">
+            {onOpenJobDescription && (
+              <button
+                type="button"
+                onClick={() => { setMobileOpen(false); onOpenJobDescription(); }}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer text-left"
+              >
+                <Briefcase size={14} className="text-slate-400" />
+                <span>Job Spec (02_JD.pdf)</span>
+              </button>
+            )}
+
+            {onOpenCompare && (
+              <button
+                type="button"
+                onClick={() => { setMobileOpen(false); onOpenCompare(); }}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer text-left"
+              >
+                <Trophy size={14} className="text-amber-600" />
+                <span>Compare A vs B</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => { setMobileOpen(false); onOpenAudit(); }}
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer text-left"
+            >
+              <ShieldCheck size={14} className="text-slate-400" />
+              <span>Provider request log</span>
+            </button>
+          </div>
+
+          <div
+            className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border select-none ${statusMeta.cls}`}
+            role="status"
+          >
+            {serverMode === 'WAKING' || serverMode === null ? (
+              <Loader2 size={13} className="animate-spin shrink-0" />
+            ) : (
+              <Wifi size={13} className="shrink-0" />
+            )}
+            <span>{statusMeta.label}</span>
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile backdrop */}
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 bg-slate-900/35 z-40"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+    </>
   );
 };

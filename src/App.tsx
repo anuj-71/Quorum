@@ -35,12 +35,19 @@ export function App() {
   const [debateTurns, setDebateTurns] = useState<DebateTurn[]>(defaultScenario.debateTurns);
   const [finalDossier, setFinalDossier] = useState(defaultScenario.finalDossier);
 
-  // Server mode: LIVE_GEMINI
-  const [serverMode, setServerMode] = useState<'LIVE_GEMINI' | 'OFFLINE_DEMO' | null>(null);
+  // Server mode: LIVE_GEMINI / WAKING / OFFLINE_DEMO
+  const [serverMode, setServerMode] = useState<'LIVE_GEMINI' | 'OFFLINE_DEMO' | 'WAKING' | null>(null);
 
-  // Fetch server status once on mount
+  // Fetch server status once on mount (with cold-start awareness)
   useEffect(() => {
-    fetchServerStatus().then(setServerMode);
+    const slowTimer = window.setTimeout(() => {
+      setServerMode((cur) => (cur === null ? 'WAKING' : cur));
+    }, 3000);
+    fetchServerStatus().then((mode) => {
+      window.clearTimeout(slowTimer);
+      setServerMode(mode);
+    });
+    return () => window.clearTimeout(slowTimer);
   }, []);
 
   // Interaction State
@@ -146,8 +153,8 @@ export function App() {
   }, [handleSelectScenario]);
 
   return (
-    <div className="flex flex-col md:flex-row h-dvh w-full bg-[#f4f7fb] text-[#17283b] overflow-hidden font-sans selection:bg-[#235983]/20 selection:text-[#153e62]">
-      {/* Stitch Left Desktop Sidebar */}
+    <div className="flex flex-col md:flex-row h-dvh w-full bg-[#f8fafc] text-slate-900 overflow-hidden font-sans selection:bg-blue-100 selection:text-[#1e3a5f]">
+      {/* Left Desktop Sidebar / Mobile Drawer */}
       <Sidebar
         activeView={activeView}
         onSelectView={setActiveView}
@@ -160,23 +167,42 @@ export function App() {
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#f4f7fb]">
-        {/* Stitch Top App Bar */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#f8fafc]">
+        {/* Top App Bar */}
         <TopHeader
           activeView={activeView}
-          onOpenUpload={openInterview}
           onReset={handleResetSession}
           isDeliberating={isDeliberating}
+          isSample={sample}
           onOpenCompare={() => setIsCompareOpen(true)}
           onOpenJobDescription={() => setIsJobDescriptionOpen(true)}
         />
 
-        {notice && <p role="alert" className="px-4 py-3 bg-amber-50 text-sm text-amber-950">{notice}</p>}
-        <p role="status" className="px-4 py-2 text-xs text-slate-700">
-          {isDeliberating ? 'Panel interview in progress' : sample ? 'Sample interview' : 'Completed live interview'}
-        </p>
+        {serverMode === 'WAKING' && (
+          <div role="status" className="px-4 md:px-6 py-2.5 bg-amber-50 border-b border-amber-200 text-xs text-amber-900 flex items-center gap-2 shrink-0">
+            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" />
+            <span>Waking Quorum server on Render Free (typically 30–55s). Prepared sample cases work immediately.</span>
+          </div>
+        )}
+
+        {isDeliberating && (
+          <div role="status" className="px-4 md:px-6 py-3 bg-blue-50 border-b border-blue-200 text-xs text-blue-900 flex items-center justify-between gap-3 shrink-0">
+            <span className="flex items-center gap-2 font-medium">
+              <span className="w-3.5 h-3.5 border-2 border-blue-700 border-r-transparent rounded-full animate-spin shrink-0" />
+              <span>Running live multi-agent panel: isolated evaluations → debate → Bayesian synthesis…</span>
+            </span>
+            <span className="font-mono text-[11px] text-blue-700 hidden sm:inline">Live Gemini</span>
+          </div>
+        )}
+
+        {notice && (
+          <div role="alert" className="px-4 md:px-6 py-2.5 bg-amber-50 border-b border-amber-200 text-xs text-amber-950 flex items-center justify-between gap-3 shrink-0">
+            <span>{notice}</span>
+            <button type="button" onClick={() => setNotice(null)} className="font-semibold underline cursor-pointer shrink-0">Dismiss</button>
+          </div>
+        )}
         {/* Dynamic Workspace Canvas */}
-        <main className="flex-1 overflow-y-auto custom-scrollbar bg-[#f4f7fb]">
+        <main className="flex-1 overflow-y-auto custom-scrollbar bg-[#f8fafc]">
 
           {/* VIEW 1: Dashboard */}
           {activeView === 'dashboard' && (

@@ -1,6 +1,13 @@
 # Quorum
 
+Live demo: **https://quorumpanel.onrender.com**
+
 Quorum is an interview panel simulator. It accepts a resume and interview transcript, asks four independent reviewers to evaluate them, and carries their findings into a structured debate. The Evidence Room links citations back to the supplied text. Use synthetic or authorized interview material.
+
+## Preview
+
+![Quorum — Overview](docs/screenshots/desktop-overview.png)
+![Quorum — Decisions](docs/screenshots/desktop-decisions.png)
 
 ## Local setup
 

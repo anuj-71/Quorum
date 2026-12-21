@@ -1,13 +1,20 @@
 import type { AuditLogEntry, AgentRole } from '../types';
 
-export type ServerMode = 'LIVE_GEMINI' | 'OFFLINE_DEMO';
+export type ServerMode = 'LIVE_GEMINI' | 'OFFLINE_DEMO' | 'WAKING';
 
-export async function fetchServerStatus(): Promise<ServerMode> {
+export async function fetchServerStatus(retriesLeft = 3): Promise<ServerMode> {
   try {
-    const response = await fetch('/api/status', { signal: AbortSignal.timeout(5000) });
+    const response = await fetch('/api/status', { signal: AbortSignal.timeout(8000) });
     if (response.ok && (await response.json()).keyConfigured === true) return 'LIVE_GEMINI';
+    if ([502, 503, 504].includes(response.status) && retriesLeft > 0) {
+      await new Promise((r) => setTimeout(r, 4000));
+      return fetchServerStatus(retriesLeft - 1);
+    }
   } catch {
-    // The static sample workspace has no API server.
+    if (retriesLeft > 0) {
+      await new Promise((r) => setTimeout(r, 4000));
+      return fetchServerStatus(retriesLeft - 1);
+    }
   }
   return 'OFFLINE_DEMO';
 }
