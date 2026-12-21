@@ -8,7 +8,6 @@
  */
 
 import 'dotenv/config';
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import express from 'express';
@@ -42,25 +41,11 @@ const app = express();
 app.disable('x-powered-by');
 
 const production = process.env.NODE_ENV === 'production';
-const accessPassword = process.env.DEPLOY_ACCESS_PASSWORD;
-if (production && GEMINI_API_KEY && !accessPassword) {
-  throw new Error('Set DEPLOY_ACCESS_PASSWORD before hosting live interviews.');
+if (production) {
+  app.set('trust proxy', 1);
 }
 
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
-if (accessPassword) {
-  const digest = value => createHash('sha256').update(value).digest();
-  const expected = digest('quorum:' + accessPassword);
-  app.use((req, res, next) => {
-    const authorization = req.get('Authorization') ?? '';
-    if (authorization.startsWith('Basic ')) {
-      const supplied = Buffer.from(authorization.slice(6), 'base64').toString('utf8');
-      if (timingSafeEqual(digest(supplied), expected)) return next();
-    }
-    res.set('WWW-Authenticate', 'Basic realm="Quorum", charset="UTF-8"');
-    res.status(401).send('Sign in to Quorum.');
-  });
-}
 
 // 3. CORS Configuration
 const allowedOrigins = [

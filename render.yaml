@@ -20,6 +20,3 @@ services:
         value: gemini-3.1-flash-lite
       - key: GEMINI_API_KEY
         sync: false
-      # Browser username is: quorum
-      - key: DEPLOY_ACCESS_PASSWORD
-        sync: false
