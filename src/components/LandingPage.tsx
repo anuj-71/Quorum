@@ -102,7 +102,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectScenario, onOp
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto leading-relaxed">
-            Four specialized AI evaluators scrutinize transcripts, cross-examine claims in a live dialectical debate arena, and compute deterministic Bayesian verdicts.
+            Four specialized AI evaluators scrutinize transcripts, cross-examine claims in a live dialectical debate arena, and summarize the evidence behind a simulated decision.
           </p>
         </div>
 
@@ -243,7 +243,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectScenario, onOp
         <div className="w-1 h-1 rounded-full bg-zinc-700 hidden sm:block" />
         <div className="flex items-center gap-1.5">
           <Bot size={13} className="text-indigo-400" />
-          <span>Non-Averaging Bayesian Verdicts</span>
+          <span>Evidence-weighted verdicts</span>
         </div>
         <div className="w-1 h-1 rounded-full bg-zinc-700 hidden sm:block" />
         <div className="flex items-center gap-1.5">

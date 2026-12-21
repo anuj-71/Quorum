@@ -79,14 +79,6 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
               </div>
             </div>
           </div>
-
-          <div className="flex flex-col items-end bg-white px-4 py-2 rounded-md border border-[#d9e3ee]">
-            <div className="text-[9px] font-mono text-[#485a6f] tracking-wider">BAYESIAN CONFIDENCE</div>
-            <div className="text-2xl font-bold font-mono text-[#153e62] flex items-baseline gap-1">
-              <span>{dossier.confidencePercentage}</span>
-              <span className="text-sm">%</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -127,7 +119,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
       {/* Evidence Hierarchy Table */}
       <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-3">
         <h4 className="text-xs font-bold text-[#17283b] tracking-wide">
-          Bayesian Evidence Weight & Debate Survival Matrix
+          Evidence Weights and Debate Adjustments
         </h4>
 
         <div className="overflow-x-auto">
@@ -173,7 +165,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
               Agent Stance Evolution & Traceability Breakdown
             </h4>
             <span className="text-[10px] font-mono text-[#485a6f] bg-[#edf3fa] px-2 py-0.5 rounded border border-[#d9e3ee]">
-              Non-Averaging Bayesian Synthesis
+              Evidence-weighted synthesis
             </span>
           </div>
 

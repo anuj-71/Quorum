@@ -33,7 +33,7 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
             <span>Evidence-Grounded Hiring Panel</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
-            Evaluate candidates with auditable multi-agent consensus.
+            Review interview evidence with an AI panel.
           </h2>
           <p className="text-sm text-slate-600 mt-2 leading-relaxed">
             Submit a resume and transcript to run four independent reviewers, observe their cross-examination debate, and trace every claim back to its source line.
@@ -63,7 +63,7 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
           {[
             { icon: Users, step: '01', title: 'Independent Panel', desc: '4 isolated evaluators score evidence' },
             { icon: MessageSquare, step: '02', title: 'Cross-Examination', desc: 'Structured debate & stance shifts' },
-            { icon: Scale, step: '03', title: 'Bayesian Verdict', desc: 'Non-averaging synthesis with veto' },
+            { icon: Scale, step: '03', title: 'Evidence-weighted verdict', desc: 'Non-averaging synthesis with veto' },
           ].map(({ icon: Icon, step, title, desc }) => (
             <li key={step} className="flex items-start gap-3">
               <span className="w-7 h-7 rounded-md bg-slate-100 border border-slate-200 text-[#1e3a5f] flex items-center justify-center shrink-0 mt-0.5">
@@ -115,10 +115,6 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
                     <p className="text-xs text-slate-500 mt-0.5 truncate">{profile.targetRole} · {profile.experienceYears} yrs</p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
-                    <div className="hidden sm:block text-right">
-                      <div className="text-xs font-mono font-semibold text-slate-900">{dossier.confidencePercentage}%</div>
-                      <div className="text-[10px] text-slate-400">confidence</div>
-                    </div>
                     <ArrowRight size={16} className="text-slate-400" aria-hidden="true" />
                   </div>
                 </button>
@@ -136,17 +132,11 @@ export function DashboardView({ candidate, finalDossier, onSelectScenario, onOpe
               <p className="text-xs text-slate-500 mt-0.5">{candidate.targetRole}</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div>
               <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                 <div className="text-[10px] font-mono text-slate-400 uppercase">Verdict</div>
                 <div className="text-xs font-bold text-slate-900 mt-0.5 truncate">
                   {finalDossier.recommendation.replace(/_/g, ' ')}
-                </div>
-              </div>
-              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Confidence</div>
-                <div className="text-xs font-mono font-bold text-slate-900 mt-0.5">
-                  {finalDossier.confidencePercentage}%
                 </div>
               </div>
             </div>

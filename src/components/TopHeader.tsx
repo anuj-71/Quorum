@@ -15,9 +15,9 @@ interface TopHeaderProps {
 const VIEW_META: Record<ActiveNavView, { title: string; subtitle: string }> = {
   dashboard: { title: 'Overview', subtitle: 'Start a live review or inspect prepared cases' },
   candidates: { title: 'Candidates', subtitle: 'Manage loaded resumes and transcripts' },
-  aipanel: { title: 'AI Panel', subtitle: 'Stage 1 — Four independent evaluators' },
-  debates: { title: 'Panel Debates', subtitle: 'Stage 2 — Cross-examination & stance shifts' },
-  decisions: { title: 'Decisions', subtitle: 'Stage 3 — Non-averaging Bayesian synthesis' },
+  aipanel: { title: 'AI Panel', subtitle: 'Stage 1: Four independent evaluators' },
+  debates: { title: 'Panel Debates', subtitle: 'Stage 2: Cross-examination & stance shifts' },
+  decisions: { title: 'Decisions', subtitle: 'Stage 3: Evidence-weighted decision' },
   evidence: { title: 'Evidence Room', subtitle: 'Line-exact citations & ground truth' },
 };
 
