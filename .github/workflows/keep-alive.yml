@@ -1,14 +1,12 @@
-name: Keep-Alive (Render Free Window)
+name: Keep-Alive (Daily Ping)
 
-# Render Free provides 750 shared instance hours/month across all services.
-# Pinging all 3 apps 24/7 would use ~2,232 hrs/month and suspend them in ~10 days.
-# Schedule below pings every 12 minutes during 04:00-10:59 UTC (09:30-16:29 IST):
-#   7 hrs/day * 31 days * 3 services = ~651 hrs/month (leaves ~99 hrs safety margin).
+# Sends 1 lightweight health check per day to each Render service at 04:30 UTC (10:00 AM IST).
+# Uses minimal Render Free instance hours while confirming all 3 services stay healthy.
 # Use "Run workflow" (workflow_dispatch) anytime before a live demo or interview.
 
 on:
   schedule:
-    - cron: '*/12 4-10 * * *'
+    - cron: '30 4 * * *'
   workflow_dispatch:
 
 jobs:
