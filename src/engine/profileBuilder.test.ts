@@ -9,7 +9,7 @@ describe('ProfileBuilder (Dynamic Ingestion Engine)', () => {
       rawA.resumeRawText,
       rawA.transcriptRawText,
       'Rohan Malhotra',
-      'AI Engineer — Agentic Systems'
+      'AI Engineer: Agentic Systems'
     );
 
     expect(profile).toBeDefined();

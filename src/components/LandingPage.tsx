@@ -1,7 +1,7 @@
 import React from 'react';
-import { 
-  Bot, Sparkles, Upload, Play, ShieldCheck, ArrowRight, 
-  Cpu, Users, Briefcase, ShieldAlert, CheckCircle2, ChevronRight, Zap 
+import {
+  Bot, Sparkles, Upload, Play, ShieldCheck, ArrowRight,
+  Cpu, Users, Briefcase, ShieldAlert, CheckCircle2, ChevronRight, Zap
 } from 'lucide-react';
 import { PRELOADED_SCENARIOS } from '../data/preloadedCandidates';
 
@@ -75,14 +75,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectScenario, onOp
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:flex items-center gap-1.5 text-zinc-400 bg-white/[0.03] px-3 py-1 rounded-full border border-white/5 font-mono text-[10px]">
-            <ShieldCheck size={12} className="text-emerald-400" /> Zero-Knowledge Token Isolation
+            <ShieldCheck size={12} className="text-emerald-400" /> Independent Panel Review
           </span>
         </div>
       </header>
 
       {/* Main Content Area */}
       <main className="w-full max-w-5xl mx-auto flex flex-col items-center text-center px-4 sm:px-6 pt-6 sm:pt-8 gap-6">
-        
+
         {/* Shimmering Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] text-zinc-300 shadow-md backdrop-blur-md">
           <Sparkles size={12} className="text-indigo-400 animate-pulse" />
@@ -108,14 +108,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectScenario, onOp
 
         {/* Primary Action Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl text-left items-stretch mt-2">
-          
+
           {/* Card 1: Custom Upload */}
-          <div 
+          <div
             onClick={onOpenUpload}
             className="group cursor-pointer flex flex-col justify-between p-5 rounded-2xl bg-[#0a0a0e]/95 border border-white/10 hover:border-indigo-500/50 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] transition-all duration-200 relative overflow-hidden backdrop-blur-xl"
           >
             <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 blur-[40px] rounded-full pointer-events-none group-hover:bg-indigo-500/20 transition-all" />
-            
+
             <div>
               <div className="flex items-center justify-between mb-3">
                 <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
@@ -207,12 +207,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectScenario, onOp
             {agents.map((ag, i) => {
               const Icon = ag.icon;
               return (
-                <div 
-                  key={i} 
+                <div
+                  key={i}
                   className="p-3 rounded-xl bg-[#0a0a0e] border border-white/5 hover:border-white/15 transition-all flex flex-col justify-between shadow-md"
                 >
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div 
+                    <div
                       className="w-6 h-6 rounded-md flex items-center justify-center text-xs shrink-0"
                       style={{ backgroundColor: ag.bg, color: ag.color, border: `1px solid ${ag.border}` }}
                     >

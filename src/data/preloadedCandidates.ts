@@ -12,15 +12,15 @@ export interface PreloadedScenario {
 
 export const OFFICIAL_JOB_DESCRIPTION: JobDescription = {
   id: '02_job_description',
-  roleTitle: 'AI Engineer — Agentic Systems (Freight Operations)',
+  roleTitle: 'AI Engineer: Agentic Systems (Freight Operations)',
   company: 'Cargonet AI',
   experienceRequired: '3+ Years Python Backend & Applied AI/LLM Systems',
   coreResponsibilities: [
     'Improve the multi-agent AI system (planner, executor, reviewer, and specialized agents) that powers freight operations: quoting, booking, tracking, document processing, and error handling.',
-    'Build features mainly by directing AI coding tools (like Claude Code) — reviewing and guiding their output, not just writing code yourself.',
+    'Build features mainly by directing AI coding tools (like Claude Code): reviewing and guiding their output, not just writing code yourself.',
     'Work on the Python backend (small services) and the React.js front-end, using MongoDB as the database, to build clean features and easy-to-use screens for operators.',
     'Improve how the AI is prompted, what tools/memory it has access to, and how it searches for relevant information (RAG / vector search); help decide which AI models to use for the best balance of quality and cost.',
-    'Keep the live system running smoothly — find and fix bugs when an AI agent misbehaves, and improve how we test and monitor the system.',
+    'Keep the live system running smoothly: find and fix bugs when an AI agent misbehaves, and improve how we test and monitor the system.',
     'Help connect the system to outside tools: carrier/shipping APIs, other business software, and document scanning (OCR) for extracting data from shipping documents like invoices.'
   ],
   mandatorySkills: [
@@ -40,23 +40,23 @@ export const OFFICIAL_JOB_DESCRIPTION: JobDescription = {
     'Misattribution of team accomplishments or claiming sole authorship over collaborative codebase.',
     'Inability to diagnose and resolve production agent failures in real-time.'
   ],
-  rawText: `Job Description: AI Engineer — Agentic Systems (Freight Operations)
-Company: Cargonet AI — a freight-tech company that runs AI “agent” systems in real production, handling things like shipment quoting, booking, tracking, document processing, and fixing errors automatically.
+  rawText: `Job Description: AI Engineer: Agentic Systems (Freight Operations)
+Company: Cargonet AI: a freight-tech company that runs AI “agent” systems in real production, handling things like shipment quoting, booking, tracking, document processing, and fixing errors automatically.
 
 About the Role
-We need an engineer to help improve our existing AI agent system (think of it as multiple AI workers — a planner, an executor, a reviewer, and specialized agents — working together). This is not a research-only job. You will build real features that go live for real users, mostly by directing AI coding tools (like Claude Code) rather than writing every line by hand — and you’ll be responsible for fixing things when they break in production.
+We need an engineer to help improve our existing AI agent system (think of it as multiple AI workers: a planner, an executor, a reviewer, and specialized agents: working together). This is not a research-only job. You will build real features that go live for real users, mostly by directing AI coding tools (like Claude Code) rather than writing every line by hand: and you’ll be responsible for fixing things when they break in production.
 
 What You'll Do
 • Improve the multi-agent AI system (planner, executor, reviewer, and other agents) that powers freight operations: quoting, booking, tracking, document processing, and error handling.
-• Build features mainly by directing AI coding tools (like Claude Code) — reviewing and guiding their output, not just writing code yourself.
+• Build features mainly by directing AI coding tools (like Claude Code): reviewing and guiding their output, not just writing code yourself.
 • Work on the Python backend (built as small services) and the React.js front-end, using MongoDB as the database, to build clean features and easy-to-use screens for operators.
 • Improve how the AI is prompted, what tools/memory it has access to, and how it searches for relevant information (RAG / vector search); help decide which AI models to use for the best balance of quality and cost.
-• Keep the live system running smoothly — find and fix bugs when an AI agent misbehaves, and improve how we test and monitor the system.
+• Keep the live system running smoothly: find and fix bugs when an AI agent misbehaves, and improve how we test and monitor the system.
 • Help connect the system to outside tools: carrier/shipping APIs, other business software, and document scanning (OCR) for extracting data from shipping documents like invoices.
 
 What We're Looking For
 • Solid Python backend skills (building APIs, working with small services).
-• Some real hands-on experience with AI/LLM systems — not just tutorials. Things like prompt writing, RAG/vector search, and testing how well an AI system performs.
+• Some real hands-on experience with AI/LLM systems: not just tutorials. Things like prompt writing, RAG/vector search, and testing how well an AI system performs.
 • Comfortable taking ownership when something breaks in production, not just when a demo goes well.
 • Basic React.js skills for building simple front-end screens.
 • Nice to have: experience with logistics/freight, document scanning (OCR), or connecting different business systems together.
@@ -74,17 +74,17 @@ Summary
 AI engineer with 3.5 years of experience building multi-agent LLM systems and Python backends. Led design of a production agent platform now handling thousands of daily freight exceptions. Known for moving fast and shipping under pressure.
 
 Experience
-Senior AI Engineer — Voltrix Logistics Tech (Jan 2025 – Present, 7 months)
+Senior AI Engineer: Voltrix Logistics Tech (Jan 2025 – Present, 7 months)
 • Line 10: Designed and built the exception-handling engine end-to-end for Voltrix’s multi-agent freight ops platform (planner/executor/reviewer pattern), cutting manual exception review time by 40%.
 • Line 11: Owned prompt design and model routing across GPT-4 and open-weight SLMs, reducing inference cost by ~30%.
 • Line 12: Sole architect of the retry/escalation logic now running in production, handling 5,000+ freight exceptions/month.
 • Line 13: Presented the system design at a company-wide tech talk.
 
-AI Engineer — Quickship Data Systems (Feb 2024 – Dec 2024, 11 months)
+AI Engineer: Quickship Data Systems (Feb 2024 – Dec 2024, 11 months)
 • Line 16: Built a RAG pipeline over carrier rate documents using LangChain + Pinecone, cutting manual rate lookup time significantly.
 • Line 17: Improved BOL/invoice extraction accuracy through better OCR pre-processing.
 
-Backend Developer — Nimbus Cloud Solutions (Aug 2022 – Jan 2024, 1.5 years)
+Backend Developer: Nimbus Cloud Solutions (Aug 2022 – Jan 2024, 1.5 years)
 • Line 20: Built Python microservices for a SaaS analytics product used by 50+ enterprise clients.
 • Line 21: Led a 4-person team migrating a legacy monolith to microservices.
 
@@ -96,13 +96,13 @@ B.Tech Computer Science, 2022
 
 Certifications
 • LangChain for LLM Application Development (2024)`,
-    transcriptRawText: `Interview Transcript — Candidate A (Rohan Malhotra)
+    transcriptRawText: `Interview Transcript: Candidate A (Rohan Malhotra)
 
 Technical Section
 Line 4: Q1 (Interviewer): Walk me through the exception-handling engine you built at Voltrix.
 Line 5: A1: It’s planner-executor-reviewer. Failures come in, get classified, retried or escalated, then double-checked. I designed the whole retry/escalation logic.
 Line 7: Q2: What made you choose that structure over a simpler rule-based system?
-Line 8: A2: Rules don’t scale. Too many failure types — timeouts, bad EDI, missing BOL fields. Agents handle that better.
+Line 8: A2: Rules don’t scale. Too many failure types: timeouts, bad EDI, missing BOL fields. Agents handle that better.
 Line 10: Q3: How do you measure whether the reviewer agent is actually catching real problems?
 Line 11: A3: We track override rate. It’s low. I’d have to check the exact number though, haven’t looked recently.
 Line 13: Q4: What’s your approach to model routing?
@@ -114,7 +114,7 @@ Line 18: A5: Teammate wanted to hardcode more categories up front. I pushed for 
 Line 20: Q6: Who actually wrote the retry/escalation logic that’s in production now?
 Line 21: A6: I designed it. Priya did a lot of the implementation, I reviewed her PRs. I was the architect.
 Line 23: Q7 (Skeptic follow-up): Your resume says “sole architect.” But it sounds like Priya built a lot of it. Can you clarify?
-Line 24: A7: Fine — “sole architect” is probably too strong. I led the design, she built most of the production version.
+Line 24: A7: Fine: “sole architect” is probably too strong. I led the design, she built most of the production version.
 
 Ownership / Hiring Manager Section
 Line 27: Q8: Why should we invest in ramping you up here versus someone with more freight-domain experience?
@@ -133,13 +133,13 @@ Summary
 Backend engineer with steady experience maintaining internal tools, recently moved into applied AI work. Comfortable with Python and standard web APIs; still building depth in AI-specific tooling.
 
 Experience
-Software Engineer II — Bridgepoint Systems (Jun 2021 – Present, 4 years)
+Software Engineer II: Bridgepoint Systems (Jun 2021 – Present, 4 years)
 • Line 10: Maintains Python/FastAPI microservices for an internal ops platform used by a few internal teams.
 • Line 11: Helped migrate part of the document ingestion pipeline to use OCR-based extraction for scanned forms.
 • Line 12: Over the last 1.5 years, started building an internal RAG-based support-ticket assistant: set up a retrieval pipeline (LangChain + Chroma); team estimated answer accuracy improved by around 40% based on informal review.
 • Line 13: After a production incident (see interview), introduced a pre-deploy checklist for prompt changes that the team adopted.
 
-Junior Backend Developer — Bridgepoint Systems (Jul 2019 – Jun 2021, 2 years)
+Junior Backend Developer: Bridgepoint Systems (Jul 2019 – Jun 2021, 2 years)
 • Line 16: Built basic REST APIs for internal tooling.
 • Line 17: Worked with QA and product to define API contracts.
 
@@ -150,34 +150,34 @@ Education
 B.E. Information Technology, 2019
 
 Note
-Has not used multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen) in production — most LLM work to date has been a single-agent RAG pipeline.`,
-    transcriptRawText: `Interview Transcript — Candidate B (Ananya Iyer)
+Has not used multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen) in production: most LLM work to date has been a single-agent RAG pipeline.`,
+    transcriptRawText: `Interview Transcript: Candidate B (Ananya Iyer)
 
 Technical Section
 Line 4: Q1 (Interviewer): Tell me about the RAG pipeline you built for the support-ticket assistant.
-Line 5: A1: Sure — happy to walk through it step by step. We retrieve from a Chroma vector store built from past resolved tickets and internal docs. The top few matches get passed to the LLM, which drafts a response for a human agent to review before it goes out. We chunked documents by section rather than fixed length, since that kept related context together.
+Line 5: A1: Sure: happy to walk through it step by step. We retrieve from a Chroma vector store built from past resolved tickets and internal docs. The top few matches get passed to the LLM, which drafts a response for a human agent to review before it goes out. We chunked documents by section rather than fixed length, since that kept related context together.
 Line 7: Q2: Your resume mentions a ~40% accuracy improvement. How was that measured?
-Line 8: A2: I want to be upfront about this — it was based on internal review, not a formal benchmark. A few of us spot-checked a sample of responses before and after the change and it felt clearly better, but I wouldn’t want to present that number as something rigorous if it comes up again.
-Line 10: Q3: Have you worked with multi-agent orchestration frameworks — LangGraph, CrewAI?
+Line 8: A2: I want to be upfront about this: it was based on internal review, not a formal benchmark. A few of us spot-checked a sample of responses before and after the change and it felt clearly better, but I wouldn’t want to present that number as something rigorous if it comes up again.
+Line 10: Q3: Have you worked with multi-agent orchestration frameworks: LangGraph, CrewAI?
 Line 11: A3: Not in production. I’ve read through the docs for both and built a small planner/executor toy project on my own time, but everything I’ve actually shipped has been single-agent RAG. That’s a real gap relative to what this role needs, and I’d rather say that clearly than talk around it.
 Line 13: Q4: How would you approach ramping up on multi-agent systems specifically?
 Line 14: A4: I’d start by reading through your existing planner/executor/reviewer code directly, rather than a general course, since the real failure patterns usually aren’t in the docs. Then I’d want to pair with someone on a small bug fix first, before touching the architecture itself.
 
 Behavioral Section
 Line 17: Q5 (Interviewer): Tell me about a mistake you made and how you handled it.
-Line 18: A5: I pushed a prompt change to the support assistant straight to production — we didn’t have a review process at the time, so nothing stopped me. It caused a spike in bad responses for about two hours before we caught it and rolled back.
+Line 18: A5: I pushed a prompt change to the support assistant straight to production: we didn’t have a review process at the time, so nothing stopped me. It caused a spike in bad responses for about two hours before we caught it and rolled back.
 Line 20: Q6: What did you do after that?
-Line 21: A6: A few things. First, I ran an incident retro with the team and was direct that it was my mistake in the writeup — I didn’t want to soften that. Second, I proposed a pre-deploy checklist for prompt changes: a lightweight review step plus a small eval set to run before anything ships. It’s been part of our process since.
+Line 21: A6: A few things. First, I ran an incident retro with the team and was direct that it was my mistake in the writeup: I didn’t want to soften that. Second, I proposed a pre-deploy checklist for prompt changes: a lightweight review step plus a small eval set to run before anything ships. It’s been part of our process since.
 Line 23: Q7 (Skeptic follow-up): Was there any pushback on you owning that mistake publicly, or did you find a way to spread the responsibility?
-Line 24: A7: No, I named it as mine in the retro doc. One teammate pointed out we should’ve had the checklist before this happened, which is fair — but I didn’t try to shift blame for the specific incident onto the process gap.
+Line 24: A7: No, I named it as mine in the retro doc. One teammate pointed out we should’ve had the checklist before this happened, which is fair: but I didn’t try to shift blame for the specific incident onto the process gap.
 
 Ownership / Hiring Manager Section
 Line 27: Q8: This role is heavily oriented around multi-agent orchestration on day one. Given you haven’t shipped that in production, how do you think about that gap?
-Line 28: A8: It’s real, and I’d rather you go in with clear eyes about it than find out later. What I’d point to instead is a pattern: I’ve picked up new technical areas quickly before — OCR pipelines, then RAG — and I tend to ask for help early instead of quietly struggling, which I think matters more for ramp time than having already touched this exact framework.
+Line 28: A8: It’s real, and I’d rather you go in with clear eyes about it than find out later. What I’d point to instead is a pattern: I’ve picked up new technical areas quickly before: OCR pipelines, then RAG: and I tend to ask for help early instead of quietly struggling, which I think matters more for ramp time than having already touched this exact framework.
 Line 30: Q9: Why should we invest in ramping you up here versus someone who already has multi-agent experience?
-Line 31: A9: Honestly, I can’t out-argue someone who’s already done the exact work. What I’d say is I’m a safer bet on the production-ownership side — I’ve been through a real incident and changed how the team works because of it, not just shipped something that looked good in a demo.
+Line 31: A9: Honestly, I can’t out-argue someone who’s already done the exact work. What I’d say is I’m a safer bet on the production-ownership side: I’ve been through a real incident and changed how the team works because of it, not just shipped something that looked good in a demo.
 Line 33: Q10: You’ve been at one company for six years. Any concern about adapting to a fast-moving startup environment?
-Line 34: A10: It’s a fair thing to ask about. I’d say the role itself changed a lot even though the employer didn’t — I went from junior backend work, to leading a pipeline migration, to driving our team’s move into AI. So I’ve had to keep adapting, just inside one company.`
+Line 34: A10: It’s a fair thing to ask about. I’d say the role itself changed a lot even though the employer didn’t: I went from junior backend work, to leading a pipeline migration, to driving our team’s move into AI. So I’ve had to keep adapting, just inside one company.`
   }
 };
 
@@ -330,7 +330,7 @@ const isolatedOpinionsA: Record<AgentRole, AgentOpinion> = {
     confidence: 0.92,
     verdict: 'NO_HIRE',
     summaryHeadline: 'Direct contradiction between resume authorship claim and interview reality.',
-    detailedAnalysis: 'Resume claimed "Sole architect of the retry/escalation logic" (Resume Line 12). Under cross-examination, Rohan conceded: "Fine — sole architect is probably too strong. I led the design, she built most of the production version" (Line 24). Also lacks metrics on reviewer override rate (Line 11).',
+    detailedAnalysis: 'Resume claimed "Sole architect of the retry/escalation logic" (Resume Line 12). Under cross-examination, Rohan conceded: "Fine: sole architect is probably too strong. I led the design, she built most of the production version" (Line 24). Also lacks metrics on reviewer override rate (Line 11).',
     strengths: [],
     concerns: validateQuotesList([
       {
@@ -342,7 +342,7 @@ const isolatedOpinionsA: Record<AgentRole, AgentOpinion> = {
         commentary: 'Contradicted by interview admission.'
       },
       {
-        quoteText: 'Fine — “sole architect” is probably too strong. I led the design, she built most of the production version.',
+        quoteText: 'Fine: “sole architect” is probably too strong. I led the design, she built most of the production version.',
         source: 'transcript',
         lineNumber: 24,
         relevanceScore: 1.0,
@@ -392,10 +392,10 @@ const debateTurnsA: DebateTurn[] = [
     speaker: 'skeptic',
     targetAgent: 'technical',
     action: 'CHALLENGE',
-    statement: 'Evelyn, look at Transcript Line 24. Rohan claimed to be the "sole architect", but admitted Priya built most of the production version. More critically, look at Line 14: his model routing had "no formal study, just tuned as things broke." That is not engineering rigor—it is reckless trial-and-error in production.',
+    statement: 'Evelyn, look at Transcript Line 24. Rohan claimed to be the "sole architect", but admitted Priya built most of the production version. More critically, look at Line 14: his model routing had "no formal study, just tuned as things broke." That is not engineering rigor-it is reckless trial-and-error in production.',
     citedQuotes: validateQuotesList([
       {
-        quoteText: 'Fine — “sole architect” is probably too strong. I led the design, she built most of the production version.',
+        quoteText: 'Fine: “sole architect” is probably too strong. I led the design, she built most of the production version.',
         source: 'transcript',
         lineNumber: 24,
         relevanceScore: 1.0,
@@ -483,7 +483,7 @@ const isolatedOpinionsB: Record<AgentRole, AgentOpinion> = {
     ], RAW_DOCUMENTS.candidate_b.resumeRawText, RAW_DOCUMENTS.candidate_b.transcriptRawText),
     concerns: validateQuotesList([
       {
-        quoteText: 'Has not used multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen) in production — most LLM work to date has been a single-agent RAG pipeline.',
+        quoteText: 'Has not used multi-agent orchestration frameworks (LangGraph, CrewAI, AutoGen) in production: most LLM work to date has been a single-agent RAG pipeline.',
         source: 'resume',
         lineNumber: 22,
         relevanceScore: 0.95,
@@ -503,7 +503,7 @@ const isolatedOpinionsB: Record<AgentRole, AgentOpinion> = {
     detailedAnalysis: 'Candidate exhibited rare integrity. Openly owned a production prompt outage in retro without blame-shifting (Line 21), and proactively created a pre-deploy checklist and eval set for the entire team (Line 21). 6-year tenure demonstrates loyalty.',
     strengths: validateQuotesList([
       {
-        quoteText: 'First, I ran an incident retro with the team and was direct that it was my mistake in the writeup — I didn’t want to soften that.',
+        quoteText: 'First, I ran an incident retro with the team and was direct that it was my mistake in the writeup: I didn’t want to soften that.',
         source: 'transcript',
         lineNumber: 21,
         relevanceScore: 0.99,
@@ -532,7 +532,7 @@ const isolatedOpinionsB: Record<AgentRole, AgentOpinion> = {
     detailedAnalysis: 'Ananya is a safer bet for production reliability (Line 31). Her self-awareness, willingness to ask for help early, and demonstrated track record of learning OCR then RAG prove she will ramp up on multi-agent systems quickly.',
     strengths: validateQuotesList([
       {
-        quoteText: 'What I’d say is I’m a safer bet on the production-ownership side — I’ve been through a real incident and changed how the team works because of it...',
+        quoteText: 'What I’d say is I’m a safer bet on the production-ownership side: I’ve been through a real incident and changed how the team works because of it...',
         source: 'transcript',
         lineNumber: 31,
         relevanceScore: 0.96,
@@ -561,7 +561,7 @@ const isolatedOpinionsB: Record<AgentRole, AgentOpinion> = {
     detailedAnalysis: 'Unlike most candidates who inflate metrics, Ananya proactively clarified that her ~40% accuracy number was an informal spot-check rather than a rigorous benchmark (Line 8), and explicitly highlighted her multi-agent gap upfront (Line 11). Zero deception.',
     strengths: validateQuotesList([
       {
-        quoteText: 'I want to be upfront about this — it was based on internal review, not a formal benchmark... I wouldn’t want to present that number as something rigorous...',
+        quoteText: 'I want to be upfront about this: it was based on internal review, not a formal benchmark... I wouldn’t want to present that number as something rigorous...',
         source: 'transcript',
         lineNumber: 8,
         relevanceScore: 0.98,
@@ -609,10 +609,10 @@ const debateTurnsB: DebateTurn[] = [
     speaker: 'hiring_manager',
     targetAgent: 'technical',
     action: 'SUPPORT',
-    statement: 'Evelyn, look at her trajectory and ownership. On Line 31, she emphasizes that she is a safer bet for production reliability. On Line 14, her ramp-up strategy is to pair on small bug fixes and read code directly. She transitioned from backend to OCR, then to RAG—she can master LangGraph rapidly.',
+    statement: 'Evelyn, look at her trajectory and ownership. On Line 31, she emphasizes that she is a safer bet for production reliability. On Line 14, her ramp-up strategy is to pair on small bug fixes and read code directly. She transitioned from backend to OCR, then to RAG-she can master LangGraph rapidly.',
     citedQuotes: validateQuotesList([
       {
-        quoteText: 'What I’d say is I’m a safer bet on the production-ownership side — I’ve been through a real incident and changed how the team works because of it...',
+        quoteText: 'What I’d say is I’m a safer bet on the production-ownership side: I’ve been through a real incident and changed how the team works because of it...',
         source: 'transcript',
         lineNumber: 31,
         relevanceScore: 0.95,
@@ -636,7 +636,7 @@ const debateTurnsB: DebateTurn[] = [
     statement: 'Marcus, I verified her claims. On Line 8, she voluntarily admitted her 40% accuracy metric was an informal spot-check rather than claiming credit for a formal study. Zero deceptive inflation. That integrity is worth more than someone claiming sole credit for other people\'s code.',
     citedQuotes: validateQuotesList([
       {
-        quoteText: 'I want to be upfront about this — it was based on internal review, not a formal benchmark...',
+        quoteText: 'I want to be upfront about this: it was based on internal review, not a formal benchmark...',
         source: 'transcript',
         lineNumber: 8,
         relevanceScore: 0.99,

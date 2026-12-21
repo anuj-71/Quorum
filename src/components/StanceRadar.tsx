@@ -9,14 +9,14 @@ interface StanceRadarProps {
 
 export const StanceRadar: React.FC<StanceRadarProps> = ({ snapshots }) => {
   return (
-    <div className="flex flex-col bg-white border border-[#e2e8f8] rounded-lg p-4 shadow-2xs">
+    <div className="flex flex-col bg-white border border-[#d9e3ee] rounded-lg p-4 shadow-2xs">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#e2e8f8] mb-3">
+      <div className="flex items-center justify-between pb-3 border-b border-[#d9e3ee] mb-3">
         <div className="flex items-center gap-2">
-          <Activity size={16} className="text-[#1a146b]" />
+          <Activity size={16} className="text-[#153e62]" />
           <div>
-            <h4 className="text-xs font-bold text-[#151c27]">Opinion Shifts & Stance Drift</h4>
-            <p className="text-[10px] text-[#474651]">Agent score changes during deliberation</p>
+            <h4 className="text-xs font-bold text-[#17283b]">Opinion Shifts & Stance Drift</h4>
+            <p className="text-[10px] text-[#485a6f]">Agent score changes during deliberation</p>
           </div>
         </div>
       </div>
@@ -29,14 +29,14 @@ export const StanceRadar: React.FC<StanceRadarProps> = ({ snapshots }) => {
           const isDown = snap.shiftDelta < 0;
 
           return (
-            <div 
+            <div
               key={snap.agentRole}
-              className="p-2.5 rounded-md bg-[#f9f9ff] border border-[#e2e8f8] flex flex-col gap-2"
+              className="p-2.5 rounded-md bg-[#f4f7fb] border border-[#d9e3ee] flex flex-col gap-2"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#151c27]">{config.displayName}</span>
-                  <span className="text-[10px] text-[#474651] hidden sm:inline">({config.title})</span>
+                  <span className="text-xs font-bold text-[#17283b]">{config.displayName}</span>
+                  <span className="text-[10px] text-[#485a6f] hidden sm:inline">({config.title})</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -50,9 +50,9 @@ export const StanceRadar: React.FC<StanceRadarProps> = ({ snapshots }) => {
                   </span>
 
                   <span className={`text-[9px] px-1.5 py-0.5 rounded font-mono uppercase ${
-                    snap.statusTag === 'VETO_TRIGGERED' 
-                      ? 'bg-rose-100 text-rose-800 border border-rose-300 font-bold' 
-                      : 'bg-white text-[#474651] border border-[#e2e8f8]'
+                    snap.statusTag === 'VETO_TRIGGERED'
+                      ? 'bg-rose-100 text-rose-800 border border-rose-300 font-bold'
+                      : 'bg-white text-[#485a6f] border border-[#d9e3ee]'
                   }`}>
                     {snap.statusTag === 'VETO_TRIGGERED' && <ShieldAlert size={9} className="mr-0.5 inline" />}
                     {snap.statusTag.replace(/_/g, ' ')}
@@ -62,16 +62,16 @@ export const StanceRadar: React.FC<StanceRadarProps> = ({ snapshots }) => {
 
               {/* Progress Track */}
               <div className="flex items-center gap-3 text-[11px] font-mono">
-                <span className="text-[10px] text-[#474651]">Init: {snap.initialScore.toFixed(1)}</span>
-                
-                <div className="flex-1 h-2 bg-[#e2e8f8] rounded-full overflow-hidden relative">
-                  <div 
-                    className="absolute top-0 bottom-0 left-0 bg-[#312e81] rounded-full transition-all duration-500"
+                <span className="text-[10px] text-[#485a6f]">Init: {snap.initialScore.toFixed(1)}</span>
+
+                <div className="flex-1 h-2 bg-[#d9e3ee] rounded-full overflow-hidden relative">
+                  <div
+                    className="absolute top-0 bottom-0 left-0 bg-[#235983] rounded-full transition-all duration-500"
                     style={{ width: `${snap.postDebateScore * 10}%` }}
                   />
                 </div>
 
-                <span className="text-[10px] font-bold text-[#1a146b]">
+                <span className="text-[10px] font-bold text-[#153e62]">
                   Final: {snap.postDebateScore.toFixed(1)}/10
                 </span>
               </div>

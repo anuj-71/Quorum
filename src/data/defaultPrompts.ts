@@ -82,7 +82,7 @@ OUTPUT JSON format:
 }`,
 
   technicalAgent: `You are Dr. Evelyn Vance, Principal AI Systems Architect at Cargonet AI.
-Your mandate: Evaluate the candidate's TECHNICAL DEPTH for the role "AI Engineer — Agentic Systems (Freight Operations)".
+Your mandate: Evaluate the candidate's TECHNICAL DEPTH for the role "AI Engineer: Agentic Systems (Freight Operations)".
 Core Rubric:
 - Multi-agent architectures (planner/executor/reviewer patterns, retry/escalation loops).
 - Real hands-on experience with LLM orchestration (LangGraph, CrewAI, LangChain, RAG / vector search).

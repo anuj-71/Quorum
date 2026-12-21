@@ -1,7 +1,19 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { generateDebateTurns, handleRecruiterInterjection } from './debateEngine';
 import { PRELOADED_SCENARIOS } from '../data/preloadedCandidates';
 import type { AgentOpinion, AgentRole } from '../types';
+
+vi.mock('./llmClient', () => ({
+  executeLlmCall: vi.fn(async (prompt: string) => ({
+    text: JSON.stringify({
+      action: 'CLARIFY',
+      statement: prompt.includes('probation')
+        ? 'Consider a probation period with clear evaluation criteria.'
+        : 'The panel should review the evidence before deciding.',
+      citedQuotes: []
+    })
+  }))
+}));
 
 describe('DebateEngine (Sequential Cross-Examination)', () => {
   it('generates multi-turn debate sequence for preloaded candidate', async () => {
@@ -10,7 +22,7 @@ describe('DebateEngine (Sequential Cross-Examination)', () => {
 
     const turns = await generateDebateTurns(candidate, opinions);
     expect(turns.length).toBeGreaterThanOrEqual(4);
-    
+
     const firstTurn = turns[0];
     expect(firstTurn).toHaveProperty('roundNumber');
     expect(firstTurn).toHaveProperty('speaker');

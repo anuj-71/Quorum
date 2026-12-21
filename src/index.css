@@ -4,40 +4,40 @@
   :root {
     --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-    
+
     /* Monolithic Precision Stitch Color Palette */
-    --background: #f9f9ff;
+    --background: #f4f7fb;
     --surface: #ffffff;
     --surface-container-lowest: #ffffff;
-    --surface-container-low: #f0f3ff;
+    --surface-container-low: #edf3fa;
     --surface-container: #e7eefe;
-    --surface-container-high: #e2e8f8;
+    --surface-container-high: #d9e3ee;
     --surface-container-highest: #dce2f3;
     --surface-dim: #d3daea;
-    --surface-bright: #f9f9ff;
-    
-    --on-surface: #151c27;
-    --on-surface-variant: #474651;
+    --surface-bright: #f4f7fb;
+
+    --on-surface: #17283b;
+    --on-surface-variant: #485a6f;
     --inverse-surface: #2a313d;
     --inverse-on-surface: #ebf1ff;
-    
-    --primary: #1a146b;
-    --primary-container: #312e81;
+
+    --primary: #153e62;
+    --primary-container: #235983;
     --on-primary: #ffffff;
     --on-primary-container: #9c9af4;
     --primary-fixed: #e2dfff;
     --primary-fixed-dim: #c3c0ff;
-    
+
     --secondary: #575e70;
     --secondary-container: #d9dff5;
     --on-secondary-container: #5c6274;
     --secondary-fixed: #dce2f7;
     --secondary-fixed-dim: #c0c6db;
-    
+
     --outline: #777682;
     --outline-variant: #c8c5d3;
-    --border-color: #e2e8f8;
-    
+    --border-color: #d9e3ee;
+
     --error: #ba1a1a;
     --error-container: #ffdad6;
     --on-error-container: #93000a;
@@ -84,3 +84,71 @@ h1, h2, h3, h4, h5, h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary-container);
 }
+
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid #237789;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.interview-home {
+  --quorum-ink: #28243d;
+  --quorum-paper: #f7f3ea;
+  --quorum-accent: #d8f196;
+  background: var(--quorum-paper);
+  color: var(--quorum-ink);
+  min-height: 100%;
+  padding: clamp(1rem, 4vw, 4rem);
+}
+.interview-intro {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(1.6rem, 4.5vw, 4.5rem);
+  background: var(--quorum-ink);
+  color: #faf6ed;
+  border-radius: 1.6rem;
+}
+.interview-intro h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.7rem, 5.8vw, 5.8rem);
+  font-weight: 400;
+  line-height: .99;
+  letter-spacing: -.065em;
+  margin: 0;
+}
+.interview-intro p { margin: 1.1rem 0 1.5rem; max-width: 35ch; color: #ddd7e8; }
+.interview-primary {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  background: var(--quorum-accent);
+  color: #252838;
+  border-radius: .65rem;
+  font-weight: 700;
+  padding: .8rem 1rem;
+  cursor: pointer;
+}
+.interview-primary:hover { background: #e9fbb9; }
+.interview-steps { border-block-start: 1px solid #716985; }
+.interview-steps h3 { font-size: 1.15rem; margin: .9rem 0; font-weight: 700; }
+.interview-steps li { display: flex; gap: .8rem; align-items: center; padding: .85rem 0; border-block-end: 1px solid #716985; color: #ddd7e8; font-size: .86rem; }
+.interview-steps li strong { display: block; color: white; font-size: .95rem; }
+.interview-steps li svg { width: 1.25rem; flex: none; color: var(--quorum-accent); }
+.interview-library { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2rem; margin-top: 2rem; }
+.interview-library h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .4rem; }
+.interview-library p { color: #555168; margin-bottom: .8rem; }
+.interview-sample { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 1rem; width: 100%; padding: 1rem .25rem; border-bottom: 1px solid #d0c8bb; cursor: pointer; }
+.interview-sample:hover { background: #eee9de; }
+.interview-sample small { display: block; color: #555168; margin-top: .25rem; }
+.interview-current { align-self: start; padding: 1.25rem; background: #ede7f2; border-radius: 1rem; }
+.interview-current button { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; cursor: pointer; }
+@media (max-width: 850px) { .interview-intro, .interview-library { grid-template-columns: 1fr; } }

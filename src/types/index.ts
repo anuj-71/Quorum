@@ -93,7 +93,7 @@ export interface AgentOpinion {
   redFlags?: EvidenceQuote[];
   unclearOrMissingInfo?: MissingInfoItem[];
   executionTimestamp: string;
-  isolationHash: string; // Proves zero-knowledge isolation
+  isolationHash: string;
 }
 
 export type DebateAction = 'CHALLENGE' | 'CONCEDE' | 'SUPPORT' | 'DEFEND' | 'RAISE_VETO' | 'COUNTER_EVIDENCE' | 'CLARIFY';
@@ -196,8 +196,8 @@ export interface AuditLogEntry {
   dispatchedAt: string;
   completedAt: string;
   durationMs: number;
-  inputTokenCount: number;
-  outputTokenCount: number;
+  inputTokenCount: number | null;
+  outputTokenCount: number | null;
   isolationGuaranteed: boolean;
   modelUsed: string;
 }

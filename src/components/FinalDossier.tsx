@@ -41,19 +41,19 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
     <div className="flex flex-col gap-6 pb-12 font-sans">
       {/* Executive Decision Banner */}
       <div className={`p-6 rounded-lg border shadow-xs relative overflow-hidden ${
-        dossier.isVetoTriggered 
-          ? 'bg-rose-50 border-rose-200' 
-          : isPositiveHire 
-          ? 'bg-emerald-50 border-emerald-200' 
+        dossier.isVetoTriggered
+          ? 'bg-rose-50 border-rose-200'
+          : isPositiveHire
+          ? 'bg-emerald-50 border-emerald-200'
           : 'bg-amber-50 border-amber-200'
       }`}>
         <div className="flex items-center justify-between flex-wrap gap-4 relative z-10">
           <div className="flex items-center gap-4">
             <div className={`w-12 h-12 rounded-lg flex items-center justify-center border shadow-xs ${
-              dossier.isVetoTriggered 
-                ? 'bg-white text-rose-700 border-rose-200' 
-                : isPositiveHire 
-                ? 'bg-white text-emerald-700 border-emerald-200' 
+              dossier.isVetoTriggered
+                ? 'bg-white text-rose-700 border-rose-200'
+                : isPositiveHire
+                ? 'bg-white text-emerald-700 border-emerald-200'
                 : 'bg-white text-amber-700 border-amber-200'
             }`}>
               {dossier.isVetoTriggered ? (
@@ -66,7 +66,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
             </div>
 
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-[#474651]">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[#485a6f]">
                 EXECUTIVE DECISION SYNTHESIS
               </div>
               <h2 className={`text-2xl font-extrabold tracking-tight mt-0.5 ${
@@ -74,15 +74,15 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
               }`}>
                 {dossier.recommendation.replace(/_/g, ' ')}
               </h2>
-              <div className="text-xs text-[#474651] mt-0.5">
-                Candidate Subject: <span className="font-semibold text-[#151c27]">{candidateName}</span>
+              <div className="text-xs text-[#485a6f] mt-0.5">
+                Candidate Subject: <span className="font-semibold text-[#17283b]">{candidateName}</span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col items-end bg-white px-4 py-2 rounded-md border border-[#e2e8f8]">
-            <div className="text-[9px] font-mono text-[#474651] tracking-wider">BAYESIAN CONFIDENCE</div>
-            <div className="text-2xl font-bold font-mono text-[#1a146b] flex items-baseline gap-1">
+          <div className="flex flex-col items-end bg-white px-4 py-2 rounded-md border border-[#d9e3ee]">
+            <div className="text-[9px] font-mono text-[#485a6f] tracking-wider">BAYESIAN CONFIDENCE</div>
+            <div className="text-2xl font-bold font-mono text-[#153e62] flex items-baseline gap-1">
               <span>{dossier.confidencePercentage}</span>
               <span className="text-sm">%</span>
             </div>
@@ -107,33 +107,33 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
               onClick={() => onSelectCitation(dossier.vetoDetails!.dealbreakerEvidence)}
             >
               <span>Line {dossier.vetoDetails.dealbreakerEvidence.lineNumber}: "{dossier.vetoDetails.dealbreakerEvidence.quoteText.slice(0, 80)}..."</span>
-              <span className="text-[#1a146b] text-[10px] font-mono underline shrink-0 font-bold">Inspect Source ↗</span>
+              <span className="text-[#153e62] text-[10px] font-mono underline shrink-0 font-bold">Inspect Source ↗</span>
             </button>
           )}
         </div>
       )}
 
       {/* Non-Averaging Logic Explanation */}
-      <div className="p-4 rounded-lg bg-white border border-[#e2e8f8] shadow-2xs flex flex-col gap-1.5">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#1a146b]">
+      <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-1.5">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#153e62]">
           <Scale size={15} />
           <span>Non-Averaging Evidence Synthesis Architecture</span>
         </div>
-        <p className="text-xs text-[#474651] leading-relaxed">
+        <p className="text-xs text-[#485a6f] leading-relaxed">
           {dossier.nonAveragingRationale}
         </p>
       </div>
 
       {/* Evidence Hierarchy Table */}
-      <div className="p-4 rounded-lg bg-white border border-[#e2e8f8] shadow-2xs flex flex-col gap-3">
-        <h4 className="text-xs font-bold text-[#151c27] tracking-wide">
+      <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-3">
+        <h4 className="text-xs font-bold text-[#17283b] tracking-wide">
           Bayesian Evidence Weight & Debate Survival Matrix
         </h4>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#e2e8f8] bg-[#f0f3ff] text-[#474651] font-mono text-[10px] uppercase">
+              <tr className="border-b border-[#d9e3ee] bg-[#edf3fa] text-[#485a6f] font-mono text-[10px] uppercase">
                 <th className="py-2 px-3">Evaluation Dimension</th>
                 <th className="py-2 px-3">Source Agent</th>
                 <th className="py-2 px-3">Base Weight</th>
@@ -142,21 +142,21 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
                 <th className="py-2 px-3 text-right">Effective Score</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e2e8f8] font-mono">
+            <tbody className="divide-y divide-[#d9e3ee] font-mono">
               {dossier.evidenceWeights.map((w, i) => {
                 const config = AGENT_CONFIGS[w.agentSource];
                 return (
-                  <tr key={i} className="hover:bg-[#f9f9ff]">
-                    <td className="py-2 px-3 font-medium text-[#151c27] font-sans">{w.category}</td>
+                  <tr key={i} className="hover:bg-[#f4f7fb]">
+                    <td className="py-2 px-3 font-medium text-[#17283b] font-sans">{w.category}</td>
                     <td className="py-2 px-3">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#f0f3ff] text-[#1a146b] border border-[#e2e8f8]">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#edf3fa] text-[#153e62] border border-[#d9e3ee]">
                         {config?.displayName}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-[#474651]">{w.rawWeight}</td>
-                    <td className="py-2 px-3 text-[#474651]">{w.qualityMultiplier.toFixed(1)}x</td>
-                    <td className="py-2 px-3 text-[#474651]">{w.debateSurvivalScore.toFixed(1)}x</td>
-                    <td className="py-2 px-3 text-right font-bold text-[#1a146b]">{w.finalEffectiveWeight} pts</td>
+                    <td className="py-2 px-3 text-[#485a6f]">{w.rawWeight}</td>
+                    <td className="py-2 px-3 text-[#485a6f]">{w.qualityMultiplier.toFixed(1)}x</td>
+                    <td className="py-2 px-3 text-[#485a6f]">{w.debateSurvivalScore.toFixed(1)}x</td>
+                    <td className="py-2 px-3 text-right font-bold text-[#153e62]">{w.finalEffectiveWeight} pts</td>
                   </tr>
                 );
               })}
@@ -167,12 +167,12 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
 
       {/* Traceable Agent Scoring & Evidence Breakdown Table */}
       {dossier.scoringBreakdown && dossier.scoringBreakdown.length > 0 && (
-        <div className="p-4 rounded-lg bg-white border border-[#e2e8f8] shadow-2xs flex flex-col gap-3">
+        <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-[#151c27] tracking-wide">
+            <h4 className="text-xs font-bold text-[#17283b] tracking-wide">
               Agent Stance Evolution & Traceability Breakdown
             </h4>
-            <span className="text-[10px] font-mono text-[#474651] bg-[#f0f3ff] px-2 py-0.5 rounded border border-[#e2e8f8]">
+            <span className="text-[10px] font-mono text-[#485a6f] bg-[#edf3fa] px-2 py-0.5 rounded border border-[#d9e3ee]">
               Non-Averaging Bayesian Synthesis
             </span>
           </div>
@@ -180,7 +180,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#e2e8f8] bg-[#f0f3ff] text-[#474651] font-mono text-[10px] uppercase">
+                <tr className="border-b border-[#d9e3ee] bg-[#edf3fa] text-[#485a6f] font-mono text-[10px] uppercase">
                   <th className="py-2 px-3">Agent Persona</th>
                   <th className="py-2 px-3">Initial Score</th>
                   <th className="py-2 px-3">Post-Debate Stance</th>
@@ -188,20 +188,20 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
                   <th className="py-2 px-3">Traceable Justification</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e2e8f8]">
+              <tbody className="divide-y divide-[#d9e3ee]">
                 {dossier.scoringBreakdown.map((item, i) => {
                   const config = AGENT_CONFIGS[item.agent];
                   const initialScore = dossier.stanceSnapshots.find(s => s.agentRole === item.agent)?.initialScore ?? item.finalScore;
                   return (
-                    <tr key={i} className="hover:bg-[#f9f9ff]">
-                      <td className="py-2 px-3 font-semibold text-[#151c27] flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full" style={{ backgroundColor: config?.neonColor || '#1a146b' }} />
+                    <tr key={i} className="hover:bg-[#f4f7fb]">
+                      <td className="py-2 px-3 font-semibold text-[#17283b] flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full" style={{ backgroundColor: config?.neonColor || '#153e62' }} />
                         <span>{config?.displayName || item.agent}</span>
                       </td>
-                      <td className="py-2 px-3 font-mono text-[#474651]">{initialScore.toFixed(1)}/10</td>
-                      <td className="py-2 px-3 font-mono font-bold text-[#1a146b]">{item.finalScore.toFixed(1)}/10</td>
+                      <td className="py-2 px-3 font-mono text-[#485a6f]">{initialScore.toFixed(1)}/10</td>
+                      <td className="py-2 px-3 font-mono font-bold text-[#153e62]">{item.finalScore.toFixed(1)}/10</td>
                       <td className="py-2 px-3 font-mono font-bold text-indigo-700">{item.evidenceWeight} pts</td>
-                      <td className="py-2 px-3 text-[#474651] text-[11px] leading-relaxed">{item.justification}</td>
+                      <td className="py-2 px-3 text-[#485a6f] text-[11px] leading-relaxed">{item.justification}</td>
                     </tr>
                   );
                 })}
@@ -214,13 +214,13 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
       {/* Strengths & Unresolved Tensions Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Validated Strengths */}
-        <div className="p-4 rounded-lg bg-white border border-[#e2e8f8] shadow-2xs flex flex-col gap-2">
+        <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-2">
           <h4 className="text-xs font-bold text-emerald-800 flex items-center gap-1.5">
             <CheckCircle2 size={15} /> Validated Candidate Strengths
           </h4>
           <ul className="flex flex-col gap-1.5">
             {dossier.keyStrengths.map((str, idx) => (
-              <li key={idx} className="text-xs text-[#474651] flex items-start gap-2">
+              <li key={idx} className="text-xs text-[#485a6f] flex items-start gap-2">
                 <span className="text-emerald-600 font-bold">•</span>
                 <span>{str}</span>
               </li>
@@ -229,16 +229,16 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
         </div>
 
         {/* Unresolved Tensions */}
-        <div className="p-4 rounded-lg bg-white border border-[#e2e8f8] shadow-2xs flex flex-col gap-2">
+        <div className="p-4 rounded-lg bg-white border border-[#d9e3ee] shadow-2xs flex flex-col gap-2">
           <h4 className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
             <HelpCircle size={15} /> Unresolved Multi-Agent Tensions
           </h4>
           {dossier.unresolvedTensions.length > 0 ? (
             <div className="flex flex-col gap-2">
               {dossier.unresolvedTensions.map((t, idx) => (
-                <div key={idx} className="p-2.5 rounded-md bg-[#f9f9ff] border border-[#e2e8f8] flex flex-col gap-1 text-xs">
-                  <div className="font-semibold text-[#151c27]">{t.topic}</div>
-                  <div className="text-[11px] text-[#474651] space-y-0.5">
+                <div key={idx} className="p-2.5 rounded-md bg-[#f4f7fb] border border-[#d9e3ee] flex flex-col gap-1 text-xs">
+                  <div className="font-semibold text-[#17283b]">{t.topic}</div>
+                  <div className="text-[11px] text-[#485a6f] space-y-0.5">
                     {t.positions && t.positions.length > 0 ? (
                       t.positions.map((pos, pIdx) => (
                         <div key={pIdx}>• {pos}</div>
@@ -251,7 +251,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
                     )}
                   </div>
                   {t.decisionImpact && (
-                    <div className="text-[10px] text-[#1a146b] font-mono mt-1 pt-1 border-t border-[#e2e8f8]">
+                    <div className="text-[10px] text-[#153e62] font-mono mt-1 pt-1 border-t border-[#d9e3ee]">
                       Decision Impact: {t.decisionImpact}
                     </div>
                   )}
@@ -270,7 +270,7 @@ export const FinalDossier: React.FC<FinalDossierProps> = ({
       <div className="flex items-center gap-3">
         <button
           type="button"
-          className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#1a146b] hover:bg-[#312e81] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#153e62] hover:bg-[#235983] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
           onClick={handleExportJson}
         >
           <Download size={14} />

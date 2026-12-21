@@ -34,14 +34,14 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
   activeCitation
 }) => {
   return (
-    <div className="flex flex-col w-full h-full bg-white rounded-lg border border-[#e2e8f8] overflow-hidden shadow-2xs">
+    <div className="flex flex-col w-full h-full bg-white rounded-lg border border-[#d9e3ee] overflow-hidden shadow-2xs">
       {/* Header */}
-      <div className="flex items-center justify-between p-3.5 px-4 border-b border-[#e2e8f8] bg-[#f9f9ff] sticky top-0 z-10">
+      <div className="flex items-center justify-between p-3.5 px-4 border-b border-[#d9e3ee] bg-[#f4f7fb] sticky top-0 z-10">
         <div className="flex items-center gap-2">
-          <MessageSquare size={16} className="text-[#1a146b]" />
-          <h3 className="text-xs font-bold text-[#151c27]">Multi-Agent Live Deliberation</h3>
+          <MessageSquare size={16} className="text-[#153e62]" />
+          <h3 className="text-xs font-bold text-[#17283b]">Multi-Agent Live Deliberation</h3>
         </div>
-        <div className="text-[10px] font-mono text-[#474651] bg-white px-2.5 py-0.5 rounded border border-[#e2e8f8]">
+        <div className="text-[10px] font-mono text-[#485a6f] bg-white px-2.5 py-0.5 rounded border border-[#d9e3ee]">
           Round {turns[turns.length - 1]?.roundNumber || 1} • {turns.length} Turns
         </div>
       </div>
@@ -64,11 +64,11 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
               <div className={`flex items-center gap-1.5 mb-1 text-xs ${
                 turn.speaker === 'hiring_manager' || turn.speaker === 'hr' ? 'flex-row-reverse' : 'flex-row'
               }`}>
-                <span className="font-bold text-[#151c27]">
+                <span className="font-bold text-[#17283b]">
                   {speakerConfig.displayName}
                 </span>
                 {targetConfig && (
-                  <span className="flex items-center gap-1 text-[10px] text-[#474651]">
+                  <span className="flex items-center gap-1 text-[10px] text-[#485a6f]">
                     <ArrowRight size={10} />
                     <span className="font-medium">@{targetConfig.displayName}</span>
                   </span>
@@ -76,12 +76,12 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
               </div>
 
               {/* Message Card */}
-              <div 
+              <div
                 className={`p-3.5 rounded-lg border text-xs leading-relaxed transition-all ${
-                  turn.speaker === 'hiring_manager' || turn.speaker === 'hr' 
-                    ? 'bg-[#f0f3ff] border-[#d9dff5] text-[#151c27]' 
-                    : 'bg-[#f9f9ff] border-[#e2e8f8] text-[#151c27]'
-                } ${isActiveSpeaking ? 'ring-2 ring-[#1a146b] shadow-md' : ''}`}
+                  turn.speaker === 'hiring_manager' || turn.speaker === 'hr'
+                    ? 'bg-[#edf3fa] border-[#d9dff5] text-[#17283b]'
+                    : 'bg-[#f4f7fb] border-[#d9e3ee] text-[#17283b]'
+                } ${isActiveSpeaking ? 'ring-2 ring-[#153e62] shadow-md' : ''}`}
               >
                 {/* Action Badge */}
                 <div className="mb-2">
@@ -89,14 +89,14 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
                 </div>
 
                 {/* Statement */}
-                <div className="text-xs text-[#151c27] whitespace-pre-wrap">
+                <div className="text-xs text-[#17283b] whitespace-pre-wrap">
                   {turn.statement}
                 </div>
 
                 {/* Stance Shift */}
                 {turn.stanceShift && (
                   <div className="mt-2.5 p-2 bg-indigo-50 border border-indigo-200 rounded-md text-[11px]">
-                    <span className="font-bold text-[#1a146b] font-mono block mb-0.5">
+                    <span className="font-bold text-[#153e62] font-mono block mb-0.5">
                       Opinion Shift: {turn.stanceShift.previousScore.toFixed(1)} ➔ {turn.stanceShift.newScore.toFixed(1)}
                     </span>
                     <p className="text-zinc-700 italic">"{turn.stanceShift.reasonForShift}"</p>
@@ -105,7 +105,7 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
 
                 {/* Citations */}
                 {turn.citedQuotes && turn.citedQuotes.length > 0 && (
-                  <div className="mt-3 pt-2 border-t border-[#e2e8f8] flex flex-wrap gap-1.5">
+                  <div className="mt-3 pt-2 border-t border-[#d9e3ee] flex flex-wrap gap-1.5">
                     {turn.citedQuotes.map((q, qIdx) => {
                       const isActive = activeCitation?.quoteText === q.quoteText;
                       return (
@@ -113,7 +113,7 @@ export const DebateArena: React.FC<DebateArenaProps> = ({
                           key={qIdx}
                           type="button"
                           className={`flex items-center gap-1 px-2 py-1 rounded border text-[10px] transition-all cursor-pointer ${
-                            isActive ? 'bg-[#1a146b] text-white border-[#1a146b]' : 'bg-white text-[#474651] border-[#e2e8f8] hover:border-[#1a146b]'
+                            isActive ? 'bg-[#153e62] text-white border-[#153e62]' : 'bg-white text-[#485a6f] border-[#d9e3ee] hover:border-[#153e62]'
                           }`}
                           onClick={() => onSelectCitation(q)}
                         >
