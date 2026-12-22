@@ -1,6 +1,7 @@
 import React from 'react';
 import { RotateCcw, ArrowLeftRight, Briefcase } from 'lucide-react';
 import type { ActiveNavView } from './Sidebar';
+import { ThemeToggle } from './ThemeToggle';
 
 interface TopHeaderProps {
   activeView: ActiveNavView;
@@ -73,6 +74,8 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
             <span>Compare</span>
           </button>
         )}
+
+        <ThemeToggle className="hidden md:flex" />
 
         <button
           type="button"

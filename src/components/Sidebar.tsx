@@ -4,6 +4,7 @@ import {
   FileText, ShieldCheck, Wifi, Plus, ArrowLeftRight, Briefcase, Loader2, Menu, X
 } from 'lucide-react';
 import type { CandidateProfile } from '../types';
+import { ThemeToggle } from './ThemeToggle';
 
 export type ActiveNavView = 'dashboard' | 'candidates' | 'aipanel' | 'debates' | 'decisions' | 'evidence';
 
@@ -68,6 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
             {statusMeta.label}
           </span>
+          <ThemeToggle />
           <button
             type="button"
             aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
