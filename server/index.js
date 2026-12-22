@@ -48,24 +48,33 @@ if (production) {
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
 // 3. CORS Configuration
-const allowedOrigins = [
-  process.env.ALLOWED_ORIGIN || 'http://localhost:5173',
+const defaultAllowedOrigins = [
+  'https://quorumpanel-app.onrender.com',
+  'https://quorumpanel.onrender.com',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:4173',
   'http://127.0.0.1:4173'
 ];
+const envAllowedOrigins = [
+  process.env.ALLOWED_ORIGIN,
+  ...(process.env.CORS_ORIGINS || '').split(',')
+]
+  .map((o) => o?.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envAllowedOrigins]));
 
-if (!production) app.use(
+app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g. same-origin proxy, curl, mobile)
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow requests with no origin (e.g. same-origin proxy, curl, health checks)
+      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ''))) {
         return callback(null, true);
       }
-      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      return callback(null, false);
     },
-    methods: ['GET', 'POST', 'OPTIONS']
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
   })
 );
 

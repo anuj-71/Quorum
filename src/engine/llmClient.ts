@@ -2,9 +2,11 @@ import type { AuditLogEntry, AgentRole } from '../types';
 
 export type ServerMode = 'LIVE_GEMINI' | 'OFFLINE_DEMO' | 'WAKING';
 
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || '').replace(/\/$/, '');
+
 export async function fetchServerStatus(retriesLeft = 3): Promise<ServerMode> {
   try {
-    const response = await fetch('/api/status', { signal: AbortSignal.timeout(8000) });
+    const response = await fetch(`${API_BASE}/api/status`, { signal: AbortSignal.timeout(8000) });
     if (response.ok && (await response.json()).keyConfigured === true) return 'LIVE_GEMINI';
     if ([502, 503, 504].includes(response.status) && retriesLeft > 0) {
       await new Promise((r) => setTimeout(r, 4000));
@@ -25,7 +27,7 @@ export async function executeLlmCall(
   options: { callType: AuditLogEntry['callType']; agentRole?: AgentRole; signal?: AbortSignal }
 ): Promise<{ text: string; auditLog: AuditLogEntry }> {
   const dispatchedAt = new Date().toISOString();
-  const response = await fetch('/api/llm', {
+  const response = await fetch(`${API_BASE}/api/llm`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ prompt, systemPrompt, callType: options.callType }),
