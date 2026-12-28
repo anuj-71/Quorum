@@ -1,0 +1,137 @@
+name: Prepare tested Quorum dependency branch
+on:
+  push:
+    branches: [security/quorum-combined-validation]
+    paths: [.github/workflows/quorum-prepare-update.yml]
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Record base commit
+        id: base
+        shell: bash
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Combine all nine dependency PRs in the runner
+        shell: bash
+        run: |
+          refs=()
+          for pr in {1..9}; do refs+=("refs/pull/$pr/head:refs/quorum-checks/$pr"); done
+          git fetch --no-tags origin "${refs[@]}"
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          files = ['package.json', 'package-lock.json']
+          missing = object()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+
+          def read(ref, name):
+              return json.loads(git('show', f'{ref}:{name}'))
+
+          def combine(base, current, update, path):
+              if update == base or update == current:
+                  return current
+              if current == base:
+                  return update
+              if all(isinstance(x, dict) for x in (base, current, update)):
+                  combined = {}
+                  for key in dict.fromkeys([*current, *update, *base]):
+                      value = combine(base.get(key, missing), current.get(key, missing),
+                                      update.get(key, missing), f'{path}/{key}')
+                      if value is not missing:
+                          combined[key] = value
+                  return combined
+              raise ValueError(f'Incompatible dependency edits at {path}')
+
+          combined = {name: read('HEAD', name) for name in files}
+          expected_heads = [
+              '8fc2a76960698d01915a08a15bbc7959327b90bd',
+              'bb780f60f407c174d7268b0a88f03625e49ab860',
+              '4c160ae967fc1bb8f61eb3a0a91fd25063370ac0',
+              '8956cc47f6cc11afb3a62adfcfe1afa209c22244',
+              'b9d8a8b21a83e7ff3712d8e10faa4db11b76ea42',
+              '72d4aedb7232a72693b17a88c265ae101a50ad17',
+              'df121360f2b51f7109c8a151bd272848bbfde4a5',
+              '5bf3c8f06b9dd24c05d21589472839e2a73d70cb',
+              'aba6aaa985a0eefead2c6343bbe761541ce6a54a',
+          ]
+          for pr, expected in enumerate(expected_heads, 1):
+              head = git('rev-parse', f'refs/quorum-checks/{pr}')
+              if head != expected:
+                  raise ValueError(f'PR #{pr} changed after the previous validation: {head}')
+              base = git('merge-base', 'HEAD', head)
+              changes = set(git('diff', '--name-only', base, head).splitlines())
+              if not changes or changes - set(files):
+                  raise ValueError(f'Unexpected changed files in PR #{pr}: {sorted(changes)}')
+              for name in files:
+                  combined[name] = combine(read(base, name), combined[name], read(head, name),
+                                           f'PR #{pr}: {name}')
+              print(f'Included PR #{pr} at {head}', flush=True)
+          for name, data in combined.items():
+              Path(name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+          PY
+          git diff --check
+          git diff --stat
+      - name: Prepare the dependency-only diff
+        run: |
+          git diff --binary -- package.json package-lock.json > "$RUNNER_TEMP/quorum-dependencies.patch"
+          test -s "$RUNNER_TEMP/quorum-dependencies.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quorum-dependencies
+          path: ${{ runner.temp }}/quorum-dependencies.patch
+          retention-days: 7
+      - name: Install the combined lockfile
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - name: Check for accidental secret leakage
+        run: node scripts/check-secrets.js
+      - name: Lint
+        run: npm run lint
+      - name: Unit and component tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+  publish-review-branch:
+    needs: combined
+    if: github.ref == 'refs/heads/security/quorum-combined-validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.combined.outputs.base }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: quorum-dependencies
+          path: ${{ runner.temp }}/quorum-dependencies
+      - name: Publish the verified manifests to the review branch
+        shell: bash
+        run: |
+          patch="$RUNNER_TEMP/quorum-dependencies/quorum-dependencies.patch"
+          test -z "$(git ls-remote --heads origin refs/heads/security/quorum-dependency-updates)"
+          git apply --index --check "$patch"
+          git apply --index "$patch"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$(printf '%s\n' package-lock.json package.json)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(deps): combine nine Quorum security updates'
+          git push origin HEAD:refs/heads/security/quorum-dependency-updates
