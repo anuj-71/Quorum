@@ -1,0 +1,77 @@
+name: Quorum combined dependency checks
+on:
+  push:
+    branches: [security/quorum-combined-validation]
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Combine all nine dependency PRs in the runner
+        shell: bash
+        run: |
+          refs=()
+          for pr in {1..9}; do refs+=("refs/pull/$pr/head:refs/quorum-checks/$pr"); done
+          git fetch --no-tags origin "${refs[@]}"
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          files = ['package.json', 'package-lock.json']
+          missing = object()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+
+          def read(ref, name):
+              return json.loads(git('show', f'{ref}:{name}'))
+
+          def combine(base, current, update, path):
+              if update == base or update == current:
+                  return current
+              if current == base:
+                  return update
+              if all(isinstance(x, dict) for x in (base, current, update)):
+                  combined = {}
+                  for key in dict.fromkeys([*current, *update, *base]):
+                      value = combine(base.get(key, missing), current.get(key, missing),
+                                      update.get(key, missing), f'{path}/{key}')
+                      if value is not missing:
+                          combined[key] = value
+                  return combined
+              raise ValueError(f'Incompatible dependency edits at {path}')
+
+          combined = {name: read('HEAD', name) for name in files}
+          for pr in range(1, 10):
+              head = git('rev-parse', f'refs/quorum-checks/{pr}')
+              base = git('merge-base', 'HEAD', head)
+              changes = set(git('diff', '--name-only', base, head).splitlines())
+              if not changes or changes - set(files):
+                  raise ValueError(f'Unexpected changed files in PR #{pr}: {sorted(changes)}')
+              for name in files:
+                  combined[name] = combine(read(base, name), combined[name], read(head, name),
+                                           f'PR #{pr}: {name}')
+              print(f'Included PR #{pr} at {head}', flush=True)
+          for name, data in combined.items():
+              Path(name).write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+          PY
+          git diff --check
+          git diff --stat
+      - name: Install the combined lockfile
+        run: npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Unit and component tests
+        run: npm test
+      - name: Production build
+        run: npm run build
